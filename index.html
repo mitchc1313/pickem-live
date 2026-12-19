@@ -437,6 +437,8 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 let st=(()=>{try{const s=JSON.parse(localStorage.getItem(KEY));return s?{...clone(DEF),...s,set:{...DEF.set,...s.set}}:clone(DEF)}catch(e){return clone(DEF)}})();
 if(!['stand','games','grid','setup'].includes(st.tab))st.tab='stand';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const BUILD='2026-12-19.3';
+let newer=null,checked=0;
 let G={games:[]},view=null,cur=null,timer=0,last=0,err='',req=0,shared=null,parsed=null,editing=null,setupKey='';
 const opened=new Set(),prevTot={};
 const wkey=v=>v?`${v.year}-${v.type}-${v.week}`:'';
@@ -565,6 +567,7 @@ function render(){
 }
 function renderMsg(w){
   const m=[];
+  if(newer)m.push(`<div class="ntc"><b>Pick'em Live has been updated.</b> <button class="lnk" data-act="reload">Reload</button></div>`);
   if(err)m.push(`<div class="ntc"><b>Scores offline.</b> ${esc(err)}. Trying again in 30 seconds.</div>`);
   if(shared)m.push(`<div class="ntc"><b>Shared picks.</b> This link has ${esc(shared.label)} picks for ${shared.n} players. <button class="lnk" data-act="loadshare">Load them</button><button class="lnk" data-act="skipshare">Ignore</button></div>`);
   const miss=st.set.mode==='ats'&&w?.members?.length?G.games.filter(g=>!spreadOf(g)&&w.members.some(p=>g.away.abbr in p.picks||g.home.abbr in p.picks)):[];
@@ -832,7 +835,8 @@ document.addEventListener('click',e=>{
   const d=t.dataset,act=d.act;
   if(t.id==='wbtn'){weekMenu();return}
   if(d.wk){const[ty,w]=d.wk.split('-').map(Number);weekMenu(false);goWeek(ty,w);return}
-  if(act==='import')goSetup('#impCard');
+  if(act==='reload')location.replace(location.pathname+'?v='+encodeURIComponent(newer||Date.now())+location.hash);
+  else if(act==='import')goSetup('#impCard');
   else if(act==='sample')sample();
   else if(act==='doimport')doImport();
   else if(act==='spreads')goSetup('#spCard');
@@ -873,7 +877,13 @@ $('#clearwk').onclick=e=>{const b=e.target;if(b.dataset.sure){delete st.weeks[wk
 $('#bm').href=BM;$('#bmcode').textContent=BM;
 $('#bm').onclick=e=>{e.preventDefault();$('#bm').textContent='Drag me to your bookmarks bar'};
 $('#copybm').onclick=e=>copy(BM,e.target);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-last>15e3)tick()});
+/* a tab or home screen app can keep running an old copy: look for a newer one on the server */
+function checkUpdate(){
+  if(!/^https?:$/.test(location.protocol)||newer||Date.now()-checked<6e4)return;checked=Date.now();
+  fetch(location.pathname+'?u='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD){newer=m[1];render()}}).catch(()=>{});
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(Date.now()-last>15e3)tick();checkUpdate()});
+setTimeout(checkUpdate,4000);setInterval(checkUpdate,30*6e4);
 setInterval(updStat,1000);
 
 readShare();render();if(st.tab==='setup')renderSetup();tick();
