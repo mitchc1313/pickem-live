@@ -1,103 +1,117 @@
 {
  "v": 1,
- "group": "",
+ "group": "Powers Madness",
  "set": {
   "mode": "ats",
   "conf": true,
   "push": 0
  },
- "published": "2026-12-19T18:10:26.232Z",
+ "published": "2026-12-19T23:18:58.158Z",
  "weeks": {
   "2026-2-15": {
    "members": [
     {
      "name": "KatGal",
      "picks": {
-      "LAC": 10
+      "LAC": 10,
+      "PHI": 5
      },
-     "hidden": 15
+     "hidden": 14
     },
     {
      "name": "J.E.T.S. Just End The Season",
      "picks": {
-      "LAC": 6
+      "LAC": 6,
+      "PHI": 5
      },
-     "hidden": 15
+     "hidden": 14
     },
     {
      "name": "Ed Hofer",
      "picks": {
-      "LAC": 4
+      "LAC": 4,
+      "PHI": 5
      },
-     "hidden": 15
+     "hidden": 14
     },
     {
      "name": "Spike 2026",
      "picks": {
-      "SF": 7
+      "SF": 7,
+      "SEA": 9
      },
-     "hidden": 3
+     "hidden": 10
     },
     {
      "name": "Dreadnauts",
      "picks": {
-      "SF": 11
+      "SF": 11,
+      "PHI": 6
      },
-     "hidden": 15
+     "hidden": 14
     },
     {
      "name": "Go Birds",
      "picks": {
-      "SF": 7
+      "SF": 7,
+      "PHI": 10
      },
-     "hidden": 15
+     "hidden": 14
     },
     {
      "name": "Can’t say no Lezama",
      "picks": {
-      "SF": 8
+      "SF": 8,
+      "SEA": 10
      },
-     "hidden": 2
+     "hidden": 1
     },
     {
      "name": "BCarr",
      "picks": {
-      "SF": 8
+      "SF": 8,
+      "SEA": 9
      },
-     "hidden": 15
+     "hidden": 14
     },
     {
      "name": "Maye Day",
      "picks": {
-      "SF": 4
+      "SF": 4,
+      "SEA": 1
      },
-     "hidden": 0
+     "hidden": 14
     },
     {
      "name": "Ricko",
      "picks": {
-      "SF": 16
+      "SF": 16,
+      "SEA": 8
      },
-     "hidden": 15
+     "hidden": 14
     },
     {
      "name": "Raider Nation",
      "picks": {
-      "SF": 8
+      "SF": 8,
+      "SEA": 4
      },
-     "hidden": 15
+     "hidden": 14
     },
     {
      "name": "The Master",
-     "picks": {},
-     "hidden": 0
+     "picks": {
+      "PHI": 10
+     },
+     "hidden": 1
     },
     {
      "name": "JoeBuckYourSelf",
      "picks": {
-      "SF": 7
+      "SF": 7,
+      "SEA": 10
      },
-     "hidden": 0
+     "hidden": 7
     },
     {
      "name": "MCOT",
@@ -111,30 +125,34 @@
     {
      "name": "JMP",
      "picks": {
-      "SF": 11
+      "SF": 11,
+      "SEA": 15
      },
-     "hidden": 0
+     "hidden": 14
     },
     {
      "name": "Gelding",
      "picks": {
-      "SF": 12
+      "SF": 12,
+      "PHI": 7
      },
-     "hidden": 0
+     "hidden": 1
     },
     {
      "name": "Mrs.MCOT",
      "picks": {
-      "SF": 5
+      "SF": 5,
+      "PHI": 3
      },
-     "hidden": 0
+     "hidden": 14
     },
     {
      "name": "THE GOLDEN BOY",
      "picks": {
-      "SF": 10
+      "SF": 10,
+      "SEA": 5
      },
-     "hidden": 15
+     "hidden": 14
     },
     {
      "name": "Efton Chism MVP",
@@ -149,51 +167,58 @@
     {
      "name": "Pats Rule",
      "picks": {
-      "SF": 7
+      "SF": 7,
+      "SEA": 6
      },
-     "hidden": 0
+     "hidden": 1
     },
     {
      "name": "Finz",
      "picks": {
-      "SF": 10
+      "SF": 10,
+      "SEA": 13
      },
-     "hidden": 15
+     "hidden": 14
     },
     {
      "name": "Rolbucs",
      "picks": {
-      "SF": 2
+      "SF": 2,
+      "PHI": 3
      },
-     "hidden": 15
+     "hidden": 14
     },
     {
      "name": "KenMBoston",
      "picks": {
-      "SF": 3
+      "SF": 3,
+      "PHI": 2
      },
-     "hidden": 0
+     "hidden": 14
     },
     {
      "name": "First or Last",
      "picks": {
-      "SF": 13
+      "SF": 13,
+      "SEA": 15
      },
-     "hidden": 15
+     "hidden": 14
     },
     {
      "name": "Romostradamus",
      "picks": {
-      "SF": 8
+      "SF": 8,
+      "SEA": 11
      },
-     "hidden": 0
+     "hidden": 1
     },
     {
      "name": "Mark McGillivray",
      "picks": {
-      "SF": 7
+      "SF": 7,
+      "SEA": 9
      },
-     "hidden": 2
+     "hidden": 1
     }
    ],
    "spreads": {
@@ -307,8 +332,8 @@
     "Romostradamus": 780,
     "Mark McGillivray": 684
    },
-   "at": 1797654314472,
-   "published": "2026-12-19T18:10:26.232Z"
+   "at": 1797718571545,
+   "published": "2026-12-19T23:18:58.158Z"
   }
  }
 }
