@@ -259,6 +259,7 @@ input[type=radio]{display:inline;width:auto;height:auto;margin:0;accent-color:va
 .steps li{margin-bottom:6px}
 .prev{margin-top:14px}
 .prev:empty{display:none}
+.pubst{margin:0 0 14px;font-size:14px;color:var(--fg)}
 .prevbox{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:14px}
 .prevbox ul{margin:8px 0 12px;padding-left:18px;color:var(--t2);font-size:13px;columns:2 180px}
 .prevbox .warn{columns:1;color:var(--ink)}
@@ -399,6 +400,24 @@ footer{padding:8px 0 calc(32px + env(safe-area-inset-bottom));font-size:12px;col
      <div id="players"></div>
      <button class="btn out sm" data-act="add" style="margin-top:12px">Add player</button>
     </section>
+    <section class="card" id="pubCard">
+     <h3>Publish to group</h3>
+     <p class="lede">Saves this week's picks, spreads, season totals and scoring settings to the site, so everyone who opens it sees the same live standings. Only a device with your GitHub token can publish.</p>
+     <p class="pubst" id="pubState" role="status"></p>
+     <button id="pubBtn" class="btn pri" data-act="publish">Publish this week</button>
+     <details class="bm" id="pubSetup">
+      <summary>GitHub token</summary>
+      <ol class="steps">
+       <li>On github.com, open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">new fine-grained token</a>.</li>
+       <li>Name it and pick an expiration. Under Repository access, choose Only select repositories, then this site's repository.</li>
+       <li>Under Permissions, set Contents to Read and write. Generate the token and copy it.</li>
+       <li>Paste it here and save. It stays on this device and is never published or included in backups.</li>
+      </ol>
+      <label class="f">Repository <input id="pubRepo" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="owner/repository"></label>
+      <label class="f">Token <input id="pubTok" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…"></label>
+      <div class="row2"><button id="pubSave" class="btn sec sm">Save token</button><button id="pubForget" class="btn out sm">Forget token</button></div>
+     </details>
+    </section>
     <section class="card">
      <h3>Group</h3>
      <label class="f">Group name <input id="gn" autocomplete="off" placeholder="Your group's name"></label>
@@ -411,7 +430,7 @@ footer{padding:8px 0 calc(32px + env(safe-area-inset-bottom));font-size:12px;col
    </div>
   </div>
  </section>
- <footer>Scores from ESPN's public scoreboard, refreshed every 20 seconds while games are live. Picks stay in this browser.</footer>
+ <footer id="foot">Scores from ESPN's public scoreboard, refreshed every 20 seconds while games are live. Picks stay in this browser.</footer>
 </main>
 
 <script>
@@ -437,7 +456,7 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 let st=(()=>{try{const s=JSON.parse(localStorage.getItem(KEY));return s?{...clone(DEF),...s,set:{...DEF.set,...s.set}}:clone(DEF)}catch(e){return clone(DEF)}})();
 if(!['stand','games','grid','setup'].includes(st.tab))st.tab='stand';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
-const BUILD='2026-12-19.3';
+const BUILD='2026-12-19.4';
 let newer=null,checked=0;
 let G={games:[]},view=null,cur=null,timer=0,last=0,err='',req=0,shared=null,parsed=null,editing=null,setupKey='';
 const opened=new Set(),prevTot={};
@@ -556,7 +575,8 @@ function render(){
   document.title=(st.group?st.group+' · ':'')+"Pick'em Live";
   $('#wlabel').textContent=wkShort(view);
   $('#bandl').textContent=view?`${wkLabel(view)} · ${G.games.length} games`:'Scores';
-  renderMsg(w);renderStrip();updStat();
+  renderMsg(w);renderStrip();updStat();renderPub();
+  $('#foot').textContent="Scores from ESPN's public scoreboard, refreshed every 20 seconds while games are live. "+(w?.published?`Picks published to the group ${clock(w.published)}.`:'Picks stay in this browser.');
   $$('.tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===st.tab)));
   for(const t of['stand','games','grid','setup'])$('#v-'+t).hidden=st.tab!==t;
   $('#empty').hidden=rows.length>0||!view;$('#board').hidden=!rows.length;
@@ -573,7 +593,10 @@ function renderMsg(w){
   const miss=st.set.mode==='ats'&&w?.members?.length?G.games.filter(g=>!spreadOf(g)&&w.members.some(p=>g.away.abbr in p.picks||g.home.abbr in p.picks)):[];
   if(miss.length)m.push(`<div class="ntc"><b>No spread for ${esc(miss.map(g=>g.away.abbr+' @ '+g.home.abbr).join(', '))}.</b> Scored straight up until you add Yahoo's line. <button class="lnk" data-act="spreads">Add the line</button></div>`);
   const fresh=w?.at&&w.members.some(p=>p.hidden)?G.games.filter(g=>started(g)&&+g.date>w.at).length:0;
-  if(fresh)m.push(`<div class="ntc"><b>${fresh} ${fresh===1?'game has':'games have'} kicked off since your import.</b> Yahoo shows those picks now. <button class="lnk" data-act="import">Import again</button></div>`);
+  const fg=`${fresh} ${fresh===1?'game has':'games have'}`;
+  if(fresh&&w.src==='pub'&&!gh.tok)m.push(`<div class="ntc"><b>${fg} kicked off since these picks were published.</b> Picks for ${fresh===1?'it':'them'} show up here after the next publish.</div>`);
+  else if(fresh)m.push(`<div class="ntc"><b>${fg} kicked off since your import.</b> Yahoo shows those picks now. <button class="lnk" data-act="import">Import again</button></div>`);
+  if(unpub(w))m.push(`<div class="ntc"><b>Your group can't see ${w.published?'these changes':'these picks'} yet.</b> <button class="lnk" data-act="publish">${pubBusy?'Publishing…':'Publish to group'}</button></div>`);
   if(w?.sample&&w.members.length)m.push(`<div class="ntc"><b>Sample picks.</b> These are randomly generated. <button class="lnk" data-act="import">Import your group's picks</button></div>`);
   $('#msg').innerHTML=m.join('');
 }
@@ -671,7 +694,7 @@ function renderGrid(rows){
 /* ---------- setup ---------- */
 function renderSetup(){
   const w=W();setupKey=wkey(view)+'|'+G.games.length+'|'+(w?.members?.length||0);
-  $('#yid').value=st.yid;$('#gn').value=st.group;ylink();
+  $('#yid').value=st.yid;$('#gn').value=st.group;ylink();$('#pubRepo').value=gh.repo||repoGuess();renderPub();
   for(const[id,v]of[['o-mode',st.set.mode],['o-conf',st.set.conf?'1':'0'],['o-push',String(st.set.push)]])
     $$('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));
   $('#spCard').hidden=st.set.mode!=='ats';
@@ -782,7 +805,7 @@ ${parsed.warn.length?`<ul class="warn">${parsed.warn.map(w=>`<li>${esc(w)}</li>`
 }
 function doImport(){
   if(!parsed)return;const w=W(true);
-  w.members=parsed.members;Object.assign(w.spreads,parsed.spreads);w.sample=false;w.at=Date.now();
+  w.members=parsed.members;Object.assign(w.spreads,parsed.spreads);w.sample=false;w.at=Date.now();delete w.src;
   st.set.conf=parsed.hasConf;parsed=null;$('#preview').innerHTML='';$('#paste').value='';
   lockSpreads();save();st.tab='stand';render();window.scrollTo({top:0});
 }
@@ -795,7 +818,9 @@ function sample(){
 }
 
 /* ---------- share / backup ---------- */
-const b64e=s=>{const b=new TextEncoder().encode(s);let o='';for(let i=0;i<b.length;i+=8192)o+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(o).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const b64s=s=>{const b=new TextEncoder().encode(s);let o='';for(let i=0;i<b.length;i+=8192)o+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(o)};
+const unb64s=s=>new TextDecoder().decode(Uint8Array.from(atob(String(s).replace(/\s/g,'')),c=>c.charCodeAt(0)));
+const b64e=s=>b64s(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)));
 async function copy(text,btn){
   const was=btn.textContent;
@@ -815,6 +840,73 @@ function loadShare(){
   if(wkey(view)!==p.k){view=p.v;G={games:[]};render();tick()}else render();
 }
 const BM=`javascript:(()=>{const T=c=>{const t=(c.innerText||c.textContent||'').trim();return(t||[...c.querySelectorAll('img')].map(i=>i.alt||i.title).join(' ')).replace(/\\s+/g,' ').trim()};let b=null,n=0;document.querySelectorAll('table').forEach(t=>{const k=t.querySelectorAll('td').length;if(k>n){n=k;b=t}});const s=b?[...b.rows].map(r=>[...r.cells].map(T).join('\\t')).join('\\n'):document.body.innerText;const ok=()=>alert('Copied '+(b?b.rows.length+' rows':'the page')+'. Paste it into Pick\\'em Live.');const fb=()=>{const a=document.createElement('textarea');a.value=s;a.style.cssText='position:fixed;inset:10px;z-index:99999;width:90vw;height:60vh';document.body.append(a);a.focus();a.select();try{if(document.execCommand('copy')){a.remove();ok();return}}catch(e){}alert('Select all of the text in the box and copy it.')};navigator.clipboard?navigator.clipboard.writeText(s).then(ok,fb):fb()})()`;
+
+/* ---------- publish to group: a JSON file in the site's GitHub repository ---------- */
+const GHK='pickemlive:gh',PUBF='data/group.json';
+const gh=(()=>{try{return JSON.parse(localStorage.getItem(GHK))||{}}catch(e){return{}}})();
+const saveGh=()=>{try{localStorage.setItem(GHK,JSON.stringify(gh))}catch(e){}};
+const repoGuess=()=>{const h=location.hostname.match(/^([\w-]+)\.github\.io$/i);if(!h)return'';const seg=location.pathname.split('/').filter(Boolean)[0];return h[1]+'/'+(seg&&!/\.html?$/i.test(seg)?seg:h[1]+'.github.io')};
+const sigOf=w=>JSON.stringify([w.members,w.spreads,w.carry||{}]);
+const cfgOf=()=>JSON.stringify([st.group,st.set.mode,st.set.conf,st.set.push]);
+const clock=t=>new Date(t).toLocaleString([],{weekday:'short',hour:'numeric',minute:'2-digit'});
+const unpub=w=>!!gh.tok&&!!w?.members?.length&&!w.sample&&(w.pubSig!==sigOf(w)||st.pubCfg!==cfgOf());
+let pubBusy=false,pubMsg='',pubMsgK='',pubChecked=0;
+const pubKey=()=>{const w=W();return wkey(view)+(w?sigOf(w):'')+cfgOf()+!!gh.tok};
+const say=m=>{pubMsg=m;pubMsgK=pubKey()};
+function pubErr(e){
+  const s=e&&e.status;
+  if(s===401)return'GitHub turned down the token. It may have expired, so make a new one.';
+  if(s===403||s===404)return`This token can't write to ${gh.repo}. Give it Contents: Read and write on that repository.`;
+  if(s)return`GitHub returned error ${s}. Try again in a minute.`;
+  return"Couldn't reach GitHub. Check your connection and try again.";
+}
+async function publish(){
+  const w=W();if(pubBusy)return;
+  if(!gh.tok||!gh.repo){say('Add your GitHub token first.');goSetup('#pubCard');$('#pubSetup').open=true;renderPub();return}
+  if(!w?.members?.length||w.sample){say(w?.sample?"These are sample picks. Import your group's picks first.":'Import picks for this week first.');renderPub();return}
+  pubBusy=true;say('');renderPub();
+  const api=`https://api.github.com/repos/${gh.repo}/contents/${PUBF}`,H={Authorization:'Bearer '+gh.tok,Accept:'application/vnd.github+json'};
+  try{
+    for(let n=0;;n++){
+      let sha,data={};
+      const r=await fetch(api,{headers:H,cache:'no-store'});
+      if(r.ok){const j=await r.json();sha=j.sha;try{data=JSON.parse(unb64s(j.content))||{}}catch(e){}}
+      else if(r.status!==404)throw r;
+      const k=wkey(view),now=new Date().toISOString();
+      data={...data,v:1,group:st.group,set:{mode:st.set.mode,conf:st.set.conf,push:st.set.push},published:now,weeks:{...(data.weeks||{})}};
+      data.weeks[k]={members:w.members,spreads:w.spreads,carry:w.carry||{},at:w.at||null,published:now};
+      const body={message:`Publish ${wkLabel(view)} picks`,content:b64s(JSON.stringify(data,null,1))};if(sha)body.sha=sha;
+      const p=await fetch(api,{method:'PUT',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify(body)});
+      if(p.ok){w.pubSig=sigOf(w);w.published=now;st.pubCfg=cfgOf();st.pubSeen=now;save();say(`Published ${wkLabel(view)}. Everyone sees it within a couple of minutes.`);break}
+      if((p.status===409||p.status===422)&&n<1)continue; // the file changed since we read it: read it again
+      throw p;
+    }
+  }catch(e){say(pubErr(e))}
+  pubBusy=false;renderPub();render();
+}
+function renderPub(){
+  const w=W(),b=$('#pubBtn'),lab=view?wkLabel(view):'this week';
+  b.disabled=pubBusy;b.textContent=pubBusy?'Publishing…':`Publish ${lab}`;
+  if(pubMsg&&pubMsgK!==pubKey())pubMsg='';
+  $('#pubState').textContent=pubBusy?'Saving to GitHub…':pubMsg||(!gh.tok?(w?.src==='pub'?`${lab} picks come from the group, published ${clock(w.published)}. To publish from this device, add a GitHub token below.`:'Add a GitHub token below to publish from this device.'):
+    w?.published?`${lab} published ${clock(w.published)}.${unpub(w)?" You've made changes since then.":''}`:`${lab} isn't published yet.`);
+  $('#pubForget').hidden=!gh.tok;$('#pubTok').placeholder=gh.tok?'Saved on this device':'github_pat_…';
+}
+/* everyone, publisher included, picks up the group's published weeks; a publisher's own weeks are never overwritten */
+function loadPub(){
+  if(!/^https?:$/.test(location.protocol)||Date.now()-pubChecked<6e4)return;pubChecked=Date.now();
+  fetch(new URL(PUBF,location.href).pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(applyPub).catch(()=>{});
+}
+function applyPub(d){
+  if(!d||!d.weeks||!d.published)return;
+  const mine=!!gh.tok,news=d.published!==st.pubSeen;let ch=false;
+  for(const k in d.weeks){const p=d.weeks[k],have=st.weeks[k]?.members?.length;
+    if(mine?have:(have&&!news))continue;
+    const w={members:p.members||[],spreads:p.spreads||{},carry:p.carry||{},at:p.at||null,published:p.published||d.published,src:'pub'};w.pubSig=sigOf(w);st.weeks[k]=w;ch=true}
+  if(!mine&&news){if(typeof d.group==='string')st.group=d.group;if(d.set)st.set={...st.set,mode:d.set.mode??st.set.mode,conf:d.set.conf??st.set.conf,push:d.set.push??st.set.push};ch=true}
+  st.pubSeen=d.published;save();
+  if(ch){render();if(st.tab==='setup'&&!editing)renderSetup()}
+}
 
 /* ---------- week menu ---------- */
 function weekMenu(open){
@@ -836,6 +928,7 @@ document.addEventListener('click',e=>{
   if(t.id==='wbtn'){weekMenu();return}
   if(d.wk){const[ty,w]=d.wk.split('-').map(Number);weekMenu(false);goWeek(ty,w);return}
   if(act==='reload')location.replace(location.pathname+'?v='+encodeURIComponent(newer||Date.now())+location.hash);
+  else if(act==='publish')publish();
   else if(act==='import')goSetup('#impCard');
   else if(act==='sample')sample();
   else if(act==='doimport')doImport();
@@ -877,16 +970,22 @@ $('#clearwk').onclick=e=>{const b=e.target;if(b.dataset.sure){delete st.weeks[wk
 $('#bm').href=BM;$('#bmcode').textContent=BM;
 $('#bm').onclick=e=>{e.preventDefault();$('#bm').textContent='Drag me to your bookmarks bar'};
 $('#copybm').onclick=e=>copy(BM,e.target);
+$('#pubSave').onclick=()=>{const t=$('#pubTok').value.trim(),r=$('#pubRepo').value.trim().replace(/^https?:\/\/github\.com\//i,'').replace(/(\.git)?\/?$/,'');
+  if(!/^[\w.-]+\/[\w.-]+$/.test(r)){say('The repository should look like owner/name.');renderPub();return}
+  if(!t&&!gh.tok){say('Paste the token first.');renderPub();return}
+  gh.repo=r;if(t)gh.tok=t;saveGh();$('#pubTok').value='';say('Token saved on this device. Tap Publish to share this week.');renderPub();render()};
+$('#pubForget').onclick=()=>{delete gh.tok;saveGh();say('Token removed from this device.');renderPub();render()};
 /* a tab or home screen app can keep running an old copy: look for a newer one on the server */
 function checkUpdate(){
   if(!/^https?:$/.test(location.protocol)||newer||Date.now()-checked<6e4)return;checked=Date.now();
   fetch(location.pathname+'?u='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD){newer=m[1];render()}}).catch(()=>{});
 }
-document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(Date.now()-last>15e3)tick();checkUpdate()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(Date.now()-last>15e3)tick();checkUpdate();loadPub()});
+setInterval(()=>{if(!document.hidden)loadPub()},2*6e4+1e3);
 setTimeout(checkUpdate,4000);setInterval(checkUpdate,30*6e4);
 setInterval(updStat,1000);
 
-readShare();render();if(st.tab==='setup')renderSetup();tick();
+readShare();render();if(st.tab==='setup')renderSetup();tick();loadPub();
 }
 </script>
 </body>
