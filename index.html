@@ -459,7 +459,7 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 let st=(()=>{try{const s=JSON.parse(localStorage.getItem(KEY));return s?{...clone(DEF),...s,set:{...DEF.set,...s.set}}:clone(DEF)}catch(e){return clone(DEF)}})();
 if(!['stand','games','grid','setup'].includes(st.tab))st.tab='stand';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
-const BUILD='2026-12-19.5';
+const BUILD='2026-12-19.6';
 let newer=null,checked=0;
 let G={games:[]},view=null,cur=null,timer=0,last=0,err='',req=0,shared=null,parsed=null,editing=null,setupKey='';
 const opened=new Set(),prevTot={};
@@ -497,7 +497,7 @@ async function tick(){
     const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw new Error('ESPN answered '+r.status);
     const d=norm(await r.json());if(id!==req)return;
     if(!view){view={year:d.year,type:d.type||2,week:d.week||1};cur={...view}}
-    G=d;err='';last=Date.now();lockSpreads();carryOver();
+    G=d;err='';last=Date.now();lockSpreads();autoSettle();carryOver();
   }catch(e){if(id!==req)return;err=e.message==='Failed to fetch'||e.name==='TypeError'?'Can’t reach ESPN':e.message}
   $('#refresh').classList.remove('spin');
   render();timer=setTimeout(tick,err?30e3:delay());
@@ -578,25 +578,34 @@ async function carryOver(){
     if(ch){carryInfo[k]={from:pv};save();render();if(st.tab==='setup'&&!editing)renderPlayers()}else info({from:pv});
   }catch(e){}finally{carryBusy=false}
 }
-function settleLegacy(includes){
-  const w=W();if(!w)return;const g=includes?early(w):[];w.cy=w.cy||{};
-  for(const n of legacy(w)){if(g.length)w.carry[n]=(+w.carry[n]||0)-bankOf(w,n,g);w.cy[n]=true}
-  save();renderPlayers();render();carryOver();
+/* Totals typed before typing meant "as Yahoo shows it" were copied from Yahoo, so they already count the games that were final
+   when the picks were imported: take those out once, as soon as this week's games are loaded. */
+const ready=()=>!!view&&G.games.length>0&&G.year===view.year&&G.type===view.type&&G.week===view.week;
+function autoSettle(){
+  const w=W();if(!w||!ready()||(w.src==='pub'&&!gh.tok))return;const lg=legacy(w);if(!lg.length)return;
+  const g=early(w);w.cy=w.cy||{};for(const n of lg){if(g.length)w.carry[n]=(+w.carry[n]||0)-bankOf(w,n,g);w.cy[n]=true}w.cv=6;save();
+}
+/* typed totals the previous version settled with its question: let the user confirm against Yahoo, or take this week's finished games out */
+const unchecked=w=>!!w&&!w.cv&&!(w.src==='pub'&&!gh.tok)&&Object.keys(w.carry||{}).some(n=>w.cy?.[n]&&!w.cauto?.[n])&&ready()&&early(w).length>0;
+function checkTotals(fix){
+  const w=W();if(!w)return;
+  if(fix){const g=early(w);for(const n of Object.keys(w.carry||{}))if(w.cy?.[n]&&!w.cauto?.[n])w.carry[n]=(+w.carry[n]||0)-bankOf(w,n,g)}
+  w.cv=6;save();renderPlayers();render();carryOver();
 }
 function carryNote(){
-  const w=W(),el=$('#carryNote');if(!el)return;const lg=w?legacy(w):[],ci=carryInfo[wkey(view)],e=w?early(w):[];
-  if(lg.length&&e.length){const gs=e.map(g=>g.away.abbr+' @ '+g.home.abbr).join(', ');
-    el.innerHTML=`<div class="ntc"><b>Do the season totals you typed include ${esc(gs)}?</b> Yahoo adds each game to its totals once it's final. <button class="lnk" data-act="cy-yes">Yes, they include ${e.length===1?'it':'them'}</button><button class="lnk" data-act="cy-no">No, they're through ${esc(wkLabel(prevOf(view))||'last week')}</button></div>`;return}
-  if(lg.length){w.cy=w.cy||{};lg.forEach(n=>w.cy[n]=true);save()}
+  const w=W(),el=$('#carryNote');if(!el)return;const ci=carryInfo[wkey(view)],e=w&&ready()?early(w):[],gs=e.map(g=>g.away.abbr+' @ '+g.home.abbr).join(', ');
+  if(unchecked(w)){el.innerHTML=`<div class="ntc"><b>Do these boxes match Yahoo's season totals right now?</b> If each one is higher than Yahoo by that player's ${esc(gs)} points, those points were counted twice. <button class="lnk" data-act="cv-ok">They match</button><button class="lnk" data-act="cv-fix">Take out ${esc(gs)}</button></div>`;return}
   const pl=ci?.pv||ci?.from?wkLabel(ci.pv||ci.from):'';
-  el.innerHTML=ci?.from?`<p class="cnote">Season totals carried over from ${esc(pl)}, plus its results. Type a total to correct it.</p>`:
-    ci?.wait==='final'?`<p class="cnote">Season totals carry over from ${esc(pl)} once all its games are final.</p>`:
+  const inc=e.length&&Object.keys(w?.carry||{}).length?` Boxes show Yahoo's season totals, which already include ${esc(gs)}. Only games still to finish get added.`:'';
+  el.innerHTML=ci?.from?`<p class="cnote">Season totals carried over from ${esc(pl)}, plus its results.${inc} Type a total to correct it.</p>`:
+    ci?.wait==='final'?`<p class="cnote">Season totals carry over from ${esc(pl)} once all its games are final.${inc}</p>`:
     ci?.wait==='import'?`<div class="ntc"><b>Season totals can't carry over from ${esc(pl)} yet.</b> Its picks were imported before every game kicked off. Import ${esc(pl)} again so everyone's results are complete. <button class="lnk" data-wk="${ci.pv.type}-${ci.pv.week}">Open ${esc(pl)}</button></div>`:
-    ci?.wait==='legacy'?`<div class="ntc"><b>Check ${esc(pl)}'s season totals first.</b> <button class="lnk" data-wk="${ci.pv.type}-${ci.pv.week}">Open ${esc(pl)}</button></div>`:'';
+    ci?.wait==='legacy'?`<div class="ntc"><b>Open ${esc(pl)} once so its season totals can carry over.</b> <button class="lnk" data-wk="${ci.pv.type}-${ci.pv.week}">Open ${esc(pl)}</button></div>`:
+    inc?`<p class="cnote">${inc.trim()}</p>`:'';
 }
 function syncCarry(){
   const w=W();if(!w)return;
-  $$('#players input.carry').forEach(i=>{if(i===document.activeElement)return;const m=w.members[+i.dataset.i];if(!m)return;
+  $$('#players input.carry').forEach(i=>{i.disabled=!ready();if(i===document.activeElement)return;const m=w.members[+i.dataset.i];if(!m)return;
     const c=w.carry?.[m.name];i.value=c==null?'':fmt(+c+bankOf(w,m.name))});
 }
 function rowsNow(){
@@ -656,7 +665,7 @@ function renderMsg(w){
   const fg=`${fresh} ${fresh===1?'game has':'games have'}`;
   if(fresh&&w.src==='pub'&&!gh.tok)m.push(`<div class="ntc"><b>${fg} kicked off since these picks were published.</b> Picks for ${fresh===1?'it':'them'} show up here after the next publish.</div>`);
   else if(fresh)m.push(`<div class="ntc"><b>${fg} kicked off since your import.</b> Yahoo shows those picks now. <button class="lnk" data-act="import">Import again</button></div>`);
-  if(w&&legacy(w).length&&early(w).length&&!(w.src==='pub'&&!gh.tok))m.push(`<div class="ntc"><b>One question about your season totals.</b> <button class="lnk" data-act="season">Answer it</button></div>`);
+  if(unchecked(w))m.push(`<div class="ntc"><b>Check your season totals against Yahoo.</b> <button class="lnk" data-act="season">Check them</button></div>`);
   const ci=carryInfo[wkey(view)];if(ci?.wait==='import')m.push(`<div class="ntc"><b>Season totals can't carry over from ${esc(wkLabel(ci.pv))} yet.</b> Import its picks again now that every game has kicked off. <button class="lnk" data-wk="${ci.pv.type}-${ci.pv.week}">Open ${esc(wkLabel(ci.pv))}</button></div>`);
   if(unpub(w))m.push(`<div class="ntc"><b>Your group can't see ${w.published?'these changes':'these picks'} yet.</b> <button class="lnk" data-act="publish">${pubBusy?'Publishing…':'Publish to group'}</button></div>`);
   if(w?.sample&&w.members.length)m.push(`<div class="ntc"><b>Sample picks.</b> These are randomly generated. <button class="lnk" data-act="import">Import your group's picks</button></div>`);
@@ -769,7 +778,7 @@ function renderSetup(){
 function ylink(){$('#ylink').innerHTML=st.yid&&view&&view.type===2?`<a href="https://football.fantasysports.yahoo.com/pickem/${encodeURIComponent(st.yid)}/grouppicks?week=${view.week}" target="_blank" rel="noopener">Open ${esc(wkLabel(view))} picks</a>`:''}
 function renderPlayers(){
   const w=W(),ms=w?.members||[];
-  const rowsH=ms.map((m,i)=>`<div class="plr"><div><div class="nm">${esc(m.name)}</div><label><input type="radio" name="me" value="${i}"${m.name===st.me?' checked':''}> This is me</label></div><input class="carry" data-i="${i}" type="number" inputmode="decimal" placeholder="Season" aria-label="Season total on Yahoo, ${esc(m.name)}" value="${w.carry?.[m.name]==null?'':fmt(+w.carry[m.name]+bankOf(w,m.name))}"><button class="btn out sm" data-edit="${esc(m.name)}">${editing===m.name?'Close':'Edit'}</button>${editing===m.name?editor(m):''}</div>`).join('');
+  const rowsH=ms.map((m,i)=>`<div class="plr"><div><div class="nm">${esc(m.name)}</div><label><input type="radio" name="me" value="${i}"${m.name===st.me?' checked':''}> This is me</label></div><input class="carry" data-i="${i}" type="number" inputmode="decimal" placeholder="Season" aria-label="Season total on Yahoo, ${esc(m.name)}"${ready()?'':' disabled'} value="${w.carry?.[m.name]==null?'':fmt(+w.carry[m.name]+bankOf(w,m.name))}"><button class="btn out sm" data-edit="${esc(m.name)}">${editing===m.name?'Close':'Edit'}</button>${editing===m.name?editor(m):''}</div>`).join('');
   carryNote();
   $('#players').innerHTML=(rowsH||'<p class="mute">No players yet. Import picks or add players by hand.</p>')+(editing==='+'?`<div class="plr">${editor({name:'',picks:{}})}</div>`:'');
 }
@@ -898,7 +907,7 @@ function readShare(){
 }
 function loadShare(){
   const p=shared;shared=null;if(!p)return;
-  st.weeks[p.k]={members:p.w.members||[],spreads:p.w.spreads||{},carry:p.w.carry||{}};st.weeks[p.k].cy=Object.fromEntries(Object.keys(st.weeks[p.k].carry).map(n=>[n,true]));
+  st.weeks[p.k]={members:p.w.members||[],spreads:p.w.spreads||{},carry:p.w.carry||{}};st.weeks[p.k].cy=Object.fromEntries(Object.keys(st.weeks[p.k].carry).map(n=>[n,true]));st.weeks[p.k].cv=6;
   st.set={...st.set,...p.set};if(p.g&&!st.group)st.group=p.g;save();
   if(wkey(view)!==p.k){view=p.v;G={games:[]};render();tick()}else render();
 }
@@ -965,7 +974,7 @@ function applyPub(d){
   const mine=!!gh.tok,news=d.published!==st.pubSeen;let ch=false;
   for(const k in d.weeks){const p=d.weeks[k],have=st.weeks[k]?.members?.length;
     if(mine?have:(have&&!news))continue;
-    const w={members:p.members||[],spreads:p.spreads||{},carry:p.carry||{},at:p.at||null,published:p.published||d.published,src:'pub'};w.cy=Object.fromEntries(Object.keys(w.carry).map(n=>[n,true]));w.pubSig=sigOf(w);st.weeks[k]=w;ch=true}
+    const w={members:p.members||[],spreads:p.spreads||{},carry:p.carry||{},at:p.at||null,published:p.published||d.published,src:'pub'};w.cy=Object.fromEntries(Object.keys(w.carry).map(n=>[n,true]));w.cv=6;w.pubSig=sigOf(w);st.weeks[k]=w;ch=true}
   if(!mine&&news){if(typeof d.group==='string')st.group=d.group;if(d.set)st.set={...st.set,mode:d.set.mode??st.set.mode,conf:d.set.conf??st.set.conf,push:d.set.push??st.set.push};ch=true}
   st.pubSeen=d.published;save();
   if(ch){render();if(st.tab==='setup'&&!editing)renderSetup()}
@@ -992,7 +1001,7 @@ document.addEventListener('click',e=>{
   if(d.wk){const[ty,w]=d.wk.split('-').map(Number);weekMenu(false);goWeek(ty,w);return}
   if(act==='reload')location.replace(location.pathname+'?v='+encodeURIComponent(newer||Date.now())+location.hash);
   else if(act==='publish')publish();
-  else if(act==='cy-yes'||act==='cy-no')settleLegacy(act==='cy-yes');
+  else if(act==='cv-ok'||act==='cv-fix')checkTotals(act==='cv-fix');
   else if(act==='season'){goSetup('#carryNote')}
   else if(act==='import')goSetup('#impCard');
   else if(act==='sample')sample();
@@ -1022,7 +1031,7 @@ $('#gn').oninput=e=>{st.group=e.target.value;save();brand()};
 $('#v-setup').addEventListener('change',e=>{
   const t=e.target,w=W(true);
   if(t.name==='me'){st.me=w.members[+t.value]?.name||'';save();render();return}
-  if(t.classList.contains('carry')){const m=w.members[+t.dataset.i];if(m){w.carry=w.carry||{};w.cy=w.cy||{};if(w.cauto)delete w.cauto[m.name];
+  if(t.classList.contains('carry')){const m=w.members[+t.dataset.i];if(m&&ready()){w.carry=w.carry||{};w.cy=w.cy||{};w.cv=6;if(w.cauto)delete w.cauto[m.name];
     if(t.value===''){delete w.carry[m.name];delete w.cy[m.name]}else{w.carry[m.name]=+t.value-bankOf(w,m.name);w.cy[m.name]=true}}save();render();carryNote();return}
   if(t.dataset.k&&t.closest('.spr')){const k=t.dataset.k,row=t.closest('.spr'),fav=row.querySelector('.sf').value,line=Math.abs(+row.querySelector('.sl').value||0);
     w.spreads[k]={fav:fav||null,line:fav?line:0,src:'manual'};save();render();const sm=row.querySelector('small');if(sm)sm.textContent='Set by you'}
