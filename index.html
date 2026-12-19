@@ -375,7 +375,7 @@ footer{padding:8px 0 calc(32px + env(safe-area-inset-bottom));font-size:12px;col
      <details class="bm">
       <summary>Bookmarklet: copy the picks table in one tap</summary>
       <p>On a computer, drag this to your bookmarks bar: <a id="bm" class="btn out sm" href="#">Copy Yahoo picks</a></p>
-      <p>On iPhone, bookmark any page, edit the bookmark, and replace its address with this code:</p>
+      <p>On iPhone: copy the code below, bookmark any page in Safari, then open Bookmarks, tap Edit, tap that bookmark and replace its address with the code. To use it, open Yahoo's group picks page and tap the bookmark from the Bookmarks list. Safari won't run it from the address bar.</p>
       <code class="bmc" id="bmcode"></code>
       <button id="copybm" class="btn sec sm">Copy bookmarklet code</button>
      </details>
@@ -510,7 +510,12 @@ function scoreMember(m){
     if(r.st==='final'){bank+=val;max+=val}else{max+=conf;left++;if(r.st==='live'){live+=val;liveN++}}
     return{g,team,conf,...r,val};
   });
-  return{bank,now:bank+live,max,left,liveN,cells};
+  // Yahoo hides picks until kickoff (--) and leaves unpicked games blank, so any game that hadn't started at import is still open
+  const w=W(),hidden=+m.hidden||0,open=Math.max(hidden,w?.at?cells.filter(c=>!c.team&&+c.g.date>w.at).length:0);
+  if(open){left+=open;
+    if(st.set.conf){const used=new Set(Object.values(m.picks).map(Number)),free=[];for(let v=Math.max(G.games.length,...used);v>0;v--)if(!used.has(v))free.push(v);max+=free.slice(0,open).reduce((a,b)=>a+b,0)}
+    else max+=open}
+  return{bank,now:bank+live,max,left,liveN,cells,hidden,open};
 }
 const hasCarry=w=>!!w&&Object.values(w.carry||{}).some(v=>+v);
 function rowsNow(){
@@ -564,6 +569,8 @@ function renderMsg(w){
   if(shared)m.push(`<div class="ntc"><b>Shared picks.</b> This link has ${esc(shared.label)} picks for ${shared.n} players. <button class="lnk" data-act="loadshare">Load them</button><button class="lnk" data-act="skipshare">Ignore</button></div>`);
   const miss=st.set.mode==='ats'&&w?.members?.length?G.games.filter(g=>!spreadOf(g)&&w.members.some(p=>g.away.abbr in p.picks||g.home.abbr in p.picks)):[];
   if(miss.length)m.push(`<div class="ntc"><b>No spread for ${esc(miss.map(g=>g.away.abbr+' @ '+g.home.abbr).join(', '))}.</b> Scored straight up until you add Yahoo's line. <button class="lnk" data-act="spreads">Add the line</button></div>`);
+  const fresh=w?.at&&w.members.some(p=>p.hidden)?G.games.filter(g=>started(g)&&+g.date>w.at).length:0;
+  if(fresh)m.push(`<div class="ntc"><b>${fresh} ${fresh===1?'game has':'games have'} kicked off since your import.</b> Yahoo shows those picks now. <button class="lnk" data-act="import">Import again</button></div>`);
   if(w?.sample&&w.members.length)m.push(`<div class="ntc"><b>Sample picks.</b> These are randomly generated. <button class="lnk" data-act="import">Import your group's picks</button></div>`);
   $('#msg').innerHTML=m.join('');
 }
@@ -615,7 +622,7 @@ function renderBoard(rows,w){
   const head=`<thead><tr>${th('Rk')}${showMv?th('Move','md'):''}${th('Player')}${th('This week','md')}${th('Live','r'+(live?'':' md'),live)}${th('Official','r'+(live?' md':''),!live)}${th('Max','r lg')}${th('Back','r')}</tr></thead>`;
   const body=rows.map(r=>{
     const op=opened.has(r.name),you=r.name===st.me,lv=r.now-r.bank,toPlay=r.left-r.liveN;
-    const sub=[r.liveN&&`${r.liveN} live`,toPlay>0&&`${toPlay} to play`,!r.left&&'All final',r.out&&'Eliminated'].filter(Boolean).join(' · ');
+    const sub=[r.liveN&&`${r.liveN} live`,toPlay>0&&`${toPlay} to play`,!r.left&&(r.cells.some(c=>c.team)?'All final':'No picks yet'),r.out&&'Eliminated'].filter(Boolean).join(' · ');
     const k=(season?'s:':'w:')+r.name,bump=prevTot[k]!=null&&prevTot[k]!==r.now;prevTot[k]=r.now;
     const tot=(v,o,lab,sorted,b)=>sorted?`<td class="r"><span class="tot num${b?' bump':''}">${fmt(v)}<small>${fmt(o)} ${lab}</small></span></td>`:`<td class="r md"><span class="oth num">${fmt(v)}</span></td>`;
     return`<tr class="row${r.rk===1?' lead':''}${op?' open':''}" data-n="${esc(r.name)}">
@@ -630,7 +637,7 @@ ${tot(r.now,r.bank,'official',live,bump)}${tot(r.bank,r.now,'live',!live,false)}
 }
 function detail(r){
   const c=r.cells.filter(c=>c.team).sort((a,b)=>b.conf-a.conf||a.g.date-b.g.date);
-  return`<div class="dtin"><div class="pks">${c.map(c=>`<span class="pk ${cls(c)}"><b>${esc(c.team)}${st.set.conf?`<em>${c.conf}</em>`:''}</b><small>${esc(pkNote(c))}</small></span>`).join('')||'<span class="mute">No picks</span>'}</div><div class="acts"><button class="btn out sm" data-edit="${esc(r.name)}">Edit picks</button></div></div>`;
+  return`<div class="dtin"><div class="pks">${c.map(c=>`<span class="pk ${cls(c)}"><b>${esc(c.team)}${st.set.conf?`<em>${c.conf}</em>`:''}</b><small>${esc(pkNote(c))}</small></span>`).join('')}${r.hidden?`<span class="pk s-pre"><b>${r.hidden} hidden</b><small>Until kickoff</small></span>`:''}${r.open>r.hidden?`<span class="pk s-pre"><b>${r.open-r.hidden} open</b><small>Not picked yet</small></span>`:''}${c.length||r.open?'':'<span class="mute">No picks</span>'}</div><div class="acts"><button class="btn out sm" data-edit="${esc(r.name)}">Edit picks</button></div></div>`;
 }
 function renderGames(rows){
   const g=G.games,lv=g.filter(x=>x.state==='in').length;
@@ -688,7 +695,7 @@ function saveEdit(){
   if(!name){$('#ewarn').textContent='Give this player a name.';return}
   if(w.members.some((m,i)=>m.name===name&&i!==idx)){$('#ewarn').textContent='Another player already has that name.';return}
   const picks={};$$('.ed .epr').forEach(r=>{const b=r.querySelector('.tb[aria-pressed=true]');if(b){const s=r.querySelector('select');picks[b.dataset.pick]=s?(+s.value||0):1}});
-  if(idx>=0){const old=w.members[idx].name;if(old!==name){if(w.carry?.[old]!=null){w.carry[name]=w.carry[old];delete w.carry[old]}if(st.me===old)st.me=name;opened.delete(old)}w.members[idx]={name,picks}}
+  if(idx>=0){const old=w.members[idx].name;if(old!==name){if(w.carry?.[old]!=null){w.carry[name]=w.carry[old];delete w.carry[old]}if(st.me===old)st.me=name;opened.delete(old)}const o=w.members[idx],added=Object.keys(picks).length-Object.keys(o.picks).length;w.members[idx]={name,picks,hidden:Math.max(0,(o.hidden||0)-Math.max(0,added))}}
   else w.members.push({name,picks});
   editing=null;save();renderSetup();render();
 }
@@ -704,26 +711,34 @@ function teamOf(cell){
 }
 const confOf=c=>{const m=String(c).match(/\(\s*(\d{1,2})\s*\)/)||String(c).match(/(?:^|\s)(\d{1,2})(?:\s|$)/);return m?+m[1]:null};
 const numOf=c=>{const m=String(c).match(/^\(?\s*([+-]?\d{1,3}(?:\.\d+)?)\s*\)?\s*(?:pts?|points)?$/i);return m?{v:+m[1],paren:/^\(/.test(c)}:null};
+const HID=/^(-{1,3}|–|—|hidden|locked)$/i,SKIP=/^(team ?name|team|players?|name|points|pts|total|rank|rk)$/i;
 function parsePicks(txt){
   const lines=String(txt).replace(/\r/g,'').split('\n'),tabbed=lines.filter(l=>l.includes('\t')).length>=2;
-  const hdr={fav:[],spr:[],dog:[]},mem=[];let mode=null,cu=null;
+  const hdr={fav:[],spr:[],dog:[]};let mem=[],mode=null,cu=null,seenHdr=false;
+  const head=m=>{if(!seenHdr){seenHdr=true;mem=[];cu=null}mode=m};
+  const who=c=>{cu={name:c,picks:[],hidden:0};mem.push(cu);mode='m'};
   for(const line of lines){
-    for(const raw of(tabbed?line.split('\t'):[line])){
-      const c=raw.replace(/\s+/g,' ').trim();if(!c)continue;const low=c.toLowerCase();
-      if(/^(fav|favou?rites?)$/.test(low)){mode='fav';continue}
-      if(/^(spr|spreads?|lines?|point spread)$/.test(low)){mode='spr';continue}
-      if(/^(dog|underdogs?)$/.test(low)){mode='dog';continue}
+    const cells=(tabbed?line.split('\t'):[line]).map(r=>r.replace(/\s+/g,' ').trim()).filter(Boolean);
+    cells.forEach((c,i)=>{
+      const low=c.toLowerCase();
+      if(/^(fav|favou?rites?|favou?red)$/.test(low))return head('fav');
+      if(/^(spr|spreads?|lines?|point spread)$/.test(low))return head('spr');
+      if(/^(dog|underdogs?)$/.test(low))return head('dog');
+      if(SKIP.test(c))return;
+      if(mode==='fav'||mode==='dog'){const t=teamOf(c);if(t)return void hdr[mode].push(t)}
+      if(mode==='spr'){const n=numOf(c);if(n)return void hdr.spr.push(Math.abs(n.v));if(/^(pk|pick|even|pick'?em)$/i.test(c))return void hdr.spr.push(0)}
+      if(HID.test(c)){if(cu&&mode==='m')cu.hidden++;return}
+      if(tabbed&&i===0&&!numOf(c))return who(c);
       const t=teamOf(c);
-      if((mode==='fav'||mode==='dog')&&t){hdr[mode].push(t);continue}
-      if(mode==='spr'){const n=numOf(c);if(n){hdr.spr.push(Math.abs(n.v));continue}if(/^(pk|pick|even|pick'?em)$/i.test(c)){hdr.spr.push(0);continue}}
-      if(t){if(cu&&mode==='m')cu.picks.push({t,conf:confOf(c)});continue}
+      if(t){if(cu&&mode==='m')cu.picks.push({t,conf:confOf(c)});return}
       const n=numOf(c);
-      if(n){if(cu&&mode==='m'&&cu.picks.length){const p=cu.picks[cu.picks.length-1];if(p.conf==null&&p.bare==null){if(n.paren)p.conf=n.v;else p.bare=n.v}}continue}
-      cu={name:c,picks:[]};mem.push(cu);mode='m';
-    }
+      if(n&&cu&&mode==='m')cu.num=true;
+      if(n){if(cu&&mode==='m'&&cu.picks.length){const p=cu.picks[cu.picks.length-1];if(p.conf==null&&p.bare==null){if(n.paren)p.conf=n.v;else p.bare=n.v}}return}
+      who(c);
+    });
     if(tabbed&&mode!=='m')mode=null;
   }
-  const members=mem.filter(m=>m.picks.length>=2);
+  const members=mem.filter(m=>m.picks.length||m.hidden||m.num);
   const P=members.reduce((a,m)=>a+m.picks.length,0)||1;
   const cnt=k=>members.reduce((a,m)=>a+m.picks.filter(p=>p[k]!=null).length,0);
   const cm=cnt('conf')>=.6*P?'conf':cnt('bare')>=.6*P?'bare':null;
@@ -739,7 +754,7 @@ function buildImport(res){
     for(const p of m.picks){const g=byT[p.t];if(!g){off.add(p.t);continue}if(seen.has(g.key))continue;seen.add(g.key);
       const c=res.hasConf?(p.c??0):1;if(res.hasConf&&c&&Object.values(picks).includes(c))dupe.add(c);picks[p.t]=c}
     if(dupe.size)warn.push(`${name} uses confidence ${[...dupe].join(', ')} twice.`);
-    return{name,picks};
+    return{name,picks,hidden:m.hidden||0};
   });
   if(off.size)warn.push(`${[...off].join(', ')} ${off.size===1?"isn't":"aren't"} playing in ${wkLabel(view)}. If most picks look off, switch weeks first.`);
   const{fav,spr}=res.hdr;
@@ -747,7 +762,8 @@ function buildImport(res){
   const games=new Set(members.flatMap(m=>Object.keys(m.picks).map(t=>byT[t].key)));
   const noLine=st.set.mode==='ats'?G.games.filter(g=>games.has(g.key)&&!spreads[g.key]&&!W()?.spreads?.[g.key]&&!g.odds).map(g=>g.key):[];
   if(noLine.length)warn.push(`No spread for ${noLine.join(', ')}. ESPN drops the line once a game ends, so add Yahoo's line under Spreads.`);
-  return{members,spreads,hasConf:res.hasConf,warn,games:games.size};
+  const hidden=members.reduce((a,m)=>a+m.hidden,0);
+  return{members,spreads,hasConf:res.hasConf,warn,games:games.size,hidden};
 }
 function showPreview(){
   const box=$('#preview');
@@ -756,13 +772,14 @@ function showPreview(){
   if(!parsed.members.length){box.innerHTML='<div class="prevbox">No picks found. Copy the whole group picks table, player names included.</div>';parsed=null;return}
   const ns=Object.keys(parsed.spreads).length;
   box.innerHTML=`<div class="prevbox"><b>${parsed.members.length} players</b> across ${parsed.games} of ${G.games.length} games. Confidence points ${parsed.hasConf?'found':'not found, so each win scores 1'}${ns?`. ${ns} spreads from Yahoo`:''}.
-<ul>${parsed.members.slice(0,40).map(m=>`<li>${esc(m.name)}: ${Object.keys(m.picks).length} picks</li>`).join('')}</ul>
+${parsed.hidden?`<p>Yahoo hides each pick until its game kicks off, so ${parsed.hidden} picks are hidden. They count as still to play. Import again after kickoffs to score them.</p>`:''}
+<ul>${parsed.members.slice(0,40).map(m=>`<li>${esc(m.name)}: ${Object.keys(m.picks).length} picks${m.hidden?`, ${m.hidden} hidden`:''}</li>`).join('')}</ul>
 ${parsed.warn.length?`<ul class="warn">${parsed.warn.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:''}
 <button class="btn pri" data-act="doimport">Import ${parsed.members.length} players into ${esc(wkLabel(view))}</button></div>`;
 }
 function doImport(){
   if(!parsed)return;const w=W(true);
-  w.members=parsed.members;Object.assign(w.spreads,parsed.spreads);w.sample=false;
+  w.members=parsed.members;Object.assign(w.spreads,parsed.spreads);w.sample=false;w.at=Date.now();
   st.set.conf=parsed.hasConf;parsed=null;$('#preview').innerHTML='';$('#paste').value='';
   lockSpreads();save();st.tab='stand';render();window.scrollTo({top:0});
 }
