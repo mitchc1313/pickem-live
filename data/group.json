@@ -1,0 +1,314 @@
+{
+ "v": 1,
+ "group": "",
+ "set": {
+  "mode": "ats",
+  "conf": true,
+  "push": 0
+ },
+ "published": "2026-12-19T18:10:26.232Z",
+ "weeks": {
+  "2026-2-15": {
+   "members": [
+    {
+     "name": "KatGal",
+     "picks": {
+      "LAC": 10
+     },
+     "hidden": 15
+    },
+    {
+     "name": "J.E.T.S. Just End The Season",
+     "picks": {
+      "LAC": 6
+     },
+     "hidden": 15
+    },
+    {
+     "name": "Ed Hofer",
+     "picks": {
+      "LAC": 4
+     },
+     "hidden": 15
+    },
+    {
+     "name": "Spike 2026",
+     "picks": {
+      "SF": 7
+     },
+     "hidden": 3
+    },
+    {
+     "name": "Dreadnauts",
+     "picks": {
+      "SF": 11
+     },
+     "hidden": 15
+    },
+    {
+     "name": "Go Birds",
+     "picks": {
+      "SF": 7
+     },
+     "hidden": 15
+    },
+    {
+     "name": "Can’t say no Lezama",
+     "picks": {
+      "SF": 8
+     },
+     "hidden": 2
+    },
+    {
+     "name": "BCarr",
+     "picks": {
+      "SF": 8
+     },
+     "hidden": 15
+    },
+    {
+     "name": "Maye Day",
+     "picks": {
+      "SF": 4
+     },
+     "hidden": 0
+    },
+    {
+     "name": "Ricko",
+     "picks": {
+      "SF": 16
+     },
+     "hidden": 15
+    },
+    {
+     "name": "Raider Nation",
+     "picks": {
+      "SF": 8
+     },
+     "hidden": 15
+    },
+    {
+     "name": "The Master",
+     "picks": {},
+     "hidden": 0
+    },
+    {
+     "name": "JoeBuckYourSelf",
+     "picks": {
+      "SF": 7
+     },
+     "hidden": 0
+    },
+    {
+     "name": "MCOT",
+     "picks": {
+      "SF": 7,
+      "SEA": 8,
+      "CHI": 9
+     },
+     "hidden": 0
+    },
+    {
+     "name": "JMP",
+     "picks": {
+      "SF": 11
+     },
+     "hidden": 0
+    },
+    {
+     "name": "Gelding",
+     "picks": {
+      "SF": 12
+     },
+     "hidden": 0
+    },
+    {
+     "name": "Mrs.MCOT",
+     "picks": {
+      "SF": 5
+     },
+     "hidden": 0
+    },
+    {
+     "name": "THE GOLDEN BOY",
+     "picks": {
+      "SF": 10
+     },
+     "hidden": 15
+    },
+    {
+     "name": "Efton Chism MVP",
+     "picks": {},
+     "hidden": 0
+    },
+    {
+     "name": "Boutte Call",
+     "picks": {},
+     "hidden": 0
+    },
+    {
+     "name": "Pats Rule",
+     "picks": {
+      "SF": 7
+     },
+     "hidden": 0
+    },
+    {
+     "name": "Finz",
+     "picks": {
+      "SF": 10
+     },
+     "hidden": 15
+    },
+    {
+     "name": "Rolbucs",
+     "picks": {
+      "SF": 2
+     },
+     "hidden": 15
+    },
+    {
+     "name": "KenMBoston",
+     "picks": {
+      "SF": 3
+     },
+     "hidden": 0
+    },
+    {
+     "name": "First or Last",
+     "picks": {
+      "SF": 13
+     },
+     "hidden": 15
+    },
+    {
+     "name": "Romostradamus",
+     "picks": {
+      "SF": 8
+     },
+     "hidden": 0
+    },
+    {
+     "name": "Mark McGillivray",
+     "picks": {
+      "SF": 7
+     },
+     "hidden": 2
+    }
+   ],
+   "spreads": {
+    "SEA@PHI": {
+     "fav": "SEA",
+     "line": 11.5,
+     "src": "yahoo"
+    },
+    "CHI@BUF": {
+     "fav": "BUF",
+     "line": 2.5,
+     "src": "yahoo"
+    },
+    "ATL@WSH": {
+     "fav": "WSH",
+     "line": 5.5,
+     "src": "yahoo"
+    },
+    "BAL@PIT": {
+     "fav": "PIT",
+     "line": 2.5,
+     "src": "yahoo"
+    },
+    "CIN@CAR": {
+     "fav": "CIN",
+     "line": 3.5,
+     "src": "yahoo"
+    },
+    "CLE@NYG": {
+     "fav": "NYG",
+     "line": 2.5,
+     "src": "yahoo"
+    },
+    "IND@TEN": {
+     "fav": "TEN",
+     "line": 1.5,
+     "src": "yahoo"
+    },
+    "JAX@HOU": {
+     "fav": "HOU",
+     "line": 3.5,
+     "src": "yahoo"
+    },
+    "MIA@GB": {
+     "fav": "GB",
+     "line": 13.5,
+     "src": "yahoo"
+    },
+    "NO@TB": {
+     "fav": "TB",
+     "line": 6.5,
+     "src": "yahoo"
+    },
+    "NYJ@ARI": {
+     "fav": "NYJ",
+     "line": 4.5,
+     "src": "yahoo"
+    },
+    "DAL@LAR": {
+     "fav": "LAR",
+     "line": 3.5,
+     "src": "yahoo"
+    },
+    "DEN@LV": {
+     "fav": "DEN",
+     "line": 6.5,
+     "src": "yahoo"
+    },
+    "DET@MIN": {
+     "fav": "MIN",
+     "line": 4.5,
+     "src": "yahoo"
+    },
+    "NE@KC": {
+     "fav": "KC",
+     "line": 10.5,
+     "src": "yahoo"
+    },
+    "SF@LAC": {
+     "fav": "SF",
+     "line": 10.5,
+     "src": "yahoo"
+    }
+   },
+   "carry": {
+    "KatGal": 845,
+    "J.E.T.S. Just End The Season": 875,
+    "Ed Hofer": 695,
+    "Spike 2026": 840,
+    "Dreadnauts": 762,
+    "Go Birds": 817,
+    "Can’t say no Lezama": 749,
+    "BCarr": 818,
+    "Maye Day": 764,
+    "Ricko": 883,
+    "Raider Nation": 705,
+    "The Master": 755,
+    "JoeBuckYourSelf": 799,
+    "MCOT": 780,
+    "JMP": 829,
+    "Gelding": 814,
+    "Mrs.MCOT": 774,
+    "THE GOLDEN BOY": 761,
+    "Efton Chism MVP": 756,
+    "Boutte Call": 587,
+    "Pats Rule": 802,
+    "Finz": 828,
+    "Rolbucs": 793,
+    "KenMBoston": 720,
+    "First or Last": 689,
+    "Romostradamus": 780,
+    "Mark McGillivray": 684
+   },
+   "at": 1797654314472,
+   "published": "2026-12-19T18:10:26.232Z"
+  }
+ }
+}
