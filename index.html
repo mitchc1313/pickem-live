@@ -405,7 +405,7 @@ footer{padding:8px 0 calc(32px + env(safe-area-inset-bottom));font-size:12px;col
     </section>
     <section class="card" id="pubCard">
      <h3>Publish to group</h3>
-     <p class="lede">Saves this week's picks, spreads, season totals and scoring settings to the site, so everyone who opens it sees the same live standings. Only a device with your GitHub token can publish.</p>
+     <p class="lede">Saves this week's picks, spreads, season totals and scoring settings to the site, so everyone who opens it sees the same live standings. As on Yahoo, picks for games that haven't kicked off stay hidden, yours included, until a publish after kickoff. Only a device with your GitHub token can publish.</p>
      <p class="pubst" id="pubState" role="status"></p>
      <button id="pubBtn" class="btn pri" data-act="publish">Publish this week</button>
      <details class="bm" id="pubSetup">
@@ -424,7 +424,7 @@ footer{padding:8px 0 calc(32px + env(safe-area-inset-bottom));font-size:12px;col
     <section class="card">
      <h3>Group</h3>
      <label class="f">Group name <input id="gn" autocomplete="off" placeholder="Your group's name"></label>
-     <p class="lede" style="margin-bottom:12px">The share link carries this week's picks, so anyone who opens it sees the same live standings.</p>
+     <p class="lede" style="margin-bottom:12px">The share link carries this week's picks, except picks for games that haven't kicked off.</p>
      <div class="row2"><button id="share" class="btn pri">Copy share link</button><button id="export" class="btn out">Copy backup</button><button id="clearwk" class="btn dan">Clear this week</button></div>
      <textarea id="copyout" rows="3" hidden aria-label="Text to copy" style="margin-top:10px"></textarea>
      <label class="f" style="margin:16px 0 8px">Restore a backup <textarea id="restoreTxt" rows="2" placeholder="Paste a backup here"></textarea></label>
@@ -459,7 +459,7 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 let st=(()=>{try{const s=JSON.parse(localStorage.getItem(KEY));return s?{...clone(DEF),...s,set:{...DEF.set,...s.set}}:clone(DEF)}catch(e){return clone(DEF)}})();
 if(!['stand','games','grid','setup'].includes(st.tab))st.tab='stand';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
-const BUILD='2026-12-19.6';
+const BUILD='2026-12-20.1';
 let newer=null,checked=0;
 let G={games:[]},view=null,cur=null,timer=0,last=0,err='',req=0,shared=null,parsed=null,editing=null,setupKey='';
 const opened=new Set(),prevTot={};
@@ -667,7 +667,7 @@ function renderMsg(w){
   else if(fresh)m.push(`<div class="ntc"><b>${fg} kicked off since your import.</b> Yahoo shows those picks now. <button class="lnk" data-act="import">Import again</button></div>`);
   if(unchecked(w))m.push(`<div class="ntc"><b>Check your season totals against Yahoo.</b> <button class="lnk" data-act="season">Check them</button></div>`);
   const ci=carryInfo[wkey(view)];if(ci?.wait==='import')m.push(`<div class="ntc"><b>Season totals can't carry over from ${esc(wkLabel(ci.pv))} yet.</b> Import its picks again now that every game has kicked off. <button class="lnk" data-wk="${ci.pv.type}-${ci.pv.week}">Open ${esc(wkLabel(ci.pv))}</button></div>`);
-  if(unpub(w))m.push(`<div class="ntc"><b>Your group can't see ${w.published?'these changes':'these picks'} yet.</b> <button class="lnk" data-act="publish">${pubBusy?'Publishing…':'Publish to group'}</button></div>`);
+  if(unpub(w))m.push(`<div class="ntc"><b>${w.published&&w.pubSig===sigOf(w)&&st.pubCfg===cfgOf()?`Your group can't see picks for ${heldNow(w)===1?'a game that has':'games that have'} kicked off yet.`:`Your group can't see ${w.published?'these changes':'these picks'} yet.`}</b> <button class="lnk" data-act="publish">${pubBusy?'Publishing…':'Publish to group'}</button></div>`);
   if(w?.sample&&w.members.length)m.push(`<div class="ntc"><b>Sample picks.</b> These are randomly generated. <button class="lnk" data-act="import">Import your group's picks</button></div>`);
   $('#msg').innerHTML=m.join('');
 }
@@ -921,7 +921,18 @@ const repoGuess=()=>{const h=location.hostname.match(/^([\w-]+)\.github\.io$/i);
 const sigOf=w=>JSON.stringify([w.members,w.spreads,w.carry||{}]);
 const cfgOf=()=>JSON.stringify([st.group,st.set.mode,st.set.conf,st.set.push]);
 const clock=t=>new Date(t).toLocaleString([],{weekday:'short',hour:'numeric',minute:'2-digit'});
-const unpub=w=>!!gh.tok&&!!w?.members?.length&&!w.sample&&(w.pubSig!==sigOf(w)||st.pubCfg!==cfgOf());
+/* What leaves this device follows Yahoo's rule: nobody's pick shows for a game that hasn't kicked off. Yahoo shows you
+   your own picks in full, so without this your future picks would go out with the group's. */
+function forGroup(w){
+  const pre=new Map(G.games.filter(g=>!started(g)).flatMap(g=>[[g.away.abbr,g.key],[g.home.abbr,g.key]])),held=new Set();
+  const members=w.members.map(m=>{const picks={};let h=+m.hidden||0;
+    for(const[t,c]of Object.entries(m.picks)){if(pre.has(t)){h++;held.add(pre.get(t))}else picks[t]=c}
+    return{...m,picks,hidden:h}});
+  return{members,held:[...held]};
+}
+/* picks held back at the last publish whose games have now kicked off */
+const heldNow=w=>(w?.held||[]).filter(k=>G.games.some(g=>g.key===k&&started(g))).length;
+const unpub=w=>!!gh.tok&&!!w?.members?.length&&!w.sample&&(w.pubSig!==sigOf(w)||st.pubCfg!==cfgOf()||(ready()&&heldNow(w)>0));
 let pubBusy=false,pubMsg='',pubMsgK='',pubChecked=0;
 const pubKey=()=>{const w=W();return wkey(view)+(w?sigOf(w):'')+cfgOf()+!!gh.tok};
 const say=m=>{pubMsg=m;pubMsgK=pubKey()};
@@ -936,6 +947,7 @@ async function publish(){
   const w=W();if(pubBusy)return;
   if(!gh.tok||!gh.repo){say('Add your GitHub token first.');goSetup('#pubCard');$('#pubSetup').open=true;renderPub();return}
   if(!w?.members?.length||w.sample){say(w?.sample?"These are sample picks. Import your group's picks first.":'Import picks for this week first.');renderPub();return}
+  if(!ready()){say("This week's games are still loading. Try again in a moment.");renderPub();return}
   pubBusy=true;say('');renderPub();
   const api=`https://api.github.com/repos/${gh.repo}/contents/${PUBF}`,H={Authorization:'Bearer '+gh.tok,Accept:'application/vnd.github+json'};
   try{
@@ -946,10 +958,11 @@ async function publish(){
       else if(r.status!==404)throw r;
       const k=wkey(view),now=new Date().toISOString();
       data={...data,v:1,group:st.group,set:{mode:st.set.mode,conf:st.set.conf,push:st.set.push},published:now,weeks:{...(data.weeks||{})}};
-      data.weeks[k]={members:w.members,spreads:w.spreads,carry:w.carry||{},at:w.at||null,published:now};
+      const fg=forGroup(w);
+      data.weeks[k]={members:fg.members,spreads:w.spreads,carry:w.carry||{},at:w.at||null,published:now};
       const body={message:`Publish ${wkLabel(view)} picks`,content:b64s(JSON.stringify(data,null,1))};if(sha)body.sha=sha;
       const p=await fetch(api,{method:'PUT',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify(body)});
-      if(p.ok){w.pubSig=sigOf(w);w.published=now;st.pubCfg=cfgOf();st.pubSeen=now;save();say(`Published ${wkLabel(view)}. Everyone sees it within a couple of minutes.`);break}
+      if(p.ok){w.pubSig=sigOf(w);w.published=now;w.held=fg.held;st.pubCfg=cfgOf();st.pubSeen=now;save();say(`Published ${wkLabel(view)}. Everyone sees it within a couple of minutes.`);break}
       if((p.status===409||p.status===422)&&n<1)continue; // the file changed since we read it: read it again
       throw p;
     }
@@ -1037,7 +1050,8 @@ $('#v-setup').addEventListener('change',e=>{
     w.spreads[k]={fav:fav||null,line:fav?line:0,src:'manual'};save();render();const sm=row.querySelector('small');if(sm)sm.textContent='Set by you'}
 });
 $('#share').onclick=e=>{const w=W();if(!w?.members.length){e.target.textContent='Import picks first';setTimeout(()=>e.target.textContent='Copy share link',2200);return}
-  const p={k:wkey(view),g:st.group,set:{mode:st.set.mode,conf:st.set.conf,push:st.set.push},w:{members:w.members,spreads:w.spreads,carry:w.carry||{}}};
+  if(!ready()){e.target.textContent='Games still loading';setTimeout(()=>e.target.textContent='Copy share link',2200);return}
+  const p={k:wkey(view),g:st.group,set:{mode:st.set.mode,conf:st.set.conf,push:st.set.push},w:{members:forGroup(w).members,spreads:w.spreads,carry:w.carry||{}}};
   copy(location.origin+location.pathname+'#s='+b64e(JSON.stringify(p)),e.target)};
 $('#export').onclick=e=>copy(JSON.stringify(st),e.target);
 $('#restore').onclick=e=>{try{const s=JSON.parse($('#restoreTxt').value);if(!s.weeks)throw 0;st={...clone(DEF),...s,set:{...DEF.set,...s.set}};save();$('#restoreTxt').value='';e.target.textContent='Restored';renderSetup();render()}catch(x){e.target.textContent='That isn’t a backup'}setTimeout(()=>e.target.textContent='Restore backup',2200)};
