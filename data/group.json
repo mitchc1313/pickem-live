@@ -117,10 +117,9 @@
      "name": "MCOT",
      "picks": {
       "SF": 7,
-      "SEA": 8,
-      "CHI": 9
+      "SEA": 8
      },
-     "hidden": 0
+     "hidden": 1
     },
     {
      "name": "JMP",
