@@ -6,7 +6,7 @@
   "conf": true,
   "push": 0
  },
- "published": "2026-12-20T00:49:02.531Z",
+ "published": "2026-12-20T01:23:08.463Z",
  "weeks": {
   "2026-2-15": {
    "members": [
@@ -14,144 +14,180 @@
      "name": "KatGal",
      "picks": {
       "LAC": 10,
-      "PHI": 5
+      "PHI": 5,
+      "BUF": 11
      },
-     "hidden": 14
+     "hidden": 13
     },
     {
      "name": "J.E.T.S. Just End The Season",
      "picks": {
       "LAC": 6,
-      "PHI": 5
+      "PHI": 5,
+      "BUF": 4
      },
-     "hidden": 14
+     "hidden": 13
     },
     {
-     "name": "Ed Hofer",
+     "name": "The Master",
      "picks": {
-      "LAC": 4,
-      "PHI": 5
+      "PHI": 10,
+      "BUF": 9
      },
-     "hidden": 14
-    },
-    {
-     "name": "Spike 2026",
-     "picks": {
-      "SF": 7,
-      "SEA": 9
-     },
-     "hidden": 10
-    },
-    {
-     "name": "Dreadnauts",
-     "picks": {
-      "SF": 11,
-      "PHI": 6
-     },
-     "hidden": 14
+     "hidden": 0
     },
     {
      "name": "Go Birds",
      "picks": {
       "SF": 7,
-      "PHI": 10
+      "PHI": 10,
+      "CHI": 12
      },
-     "hidden": 14
+     "hidden": 13
     },
     {
-     "name": "Can’t say no Lezama",
+     "name": "Ed Hofer",
      "picks": {
-      "SF": 8,
-      "SEA": 10
+      "LAC": 4,
+      "PHI": 5,
+      "BUF": 3
      },
-     "hidden": 1
-    },
-    {
-     "name": "BCarr",
-     "picks": {
-      "SF": 8,
-      "SEA": 9
-     },
-     "hidden": 14
-    },
-    {
-     "name": "Maye Day",
-     "picks": {
-      "SF": 4,
-      "SEA": 1
-     },
-     "hidden": 14
-    },
-    {
-     "name": "Ricko",
-     "picks": {
-      "SF": 16,
-      "SEA": 8
-     },
-     "hidden": 14
-    },
-    {
-     "name": "Raider Nation",
-     "picks": {
-      "SF": 8,
-      "SEA": 4
-     },
-     "hidden": 14
-    },
-    {
-     "name": "The Master",
-     "picks": {
-      "PHI": 10
-     },
-     "hidden": 1
-    },
-    {
-     "name": "JoeBuckYourSelf",
-     "picks": {
-      "SF": 7,
-      "SEA": 10
-     },
-     "hidden": 7
-    },
-    {
-     "name": "MCOT",
-     "picks": {
-      "SF": 7,
-      "SEA": 8
-     },
-     "hidden": 1
-    },
-    {
-     "name": "JMP",
-     "picks": {
-      "SF": 11,
-      "SEA": 15
-     },
-     "hidden": 14
+     "hidden": 13
     },
     {
      "name": "Gelding",
      "picks": {
       "SF": 12,
-      "PHI": 7
+      "PHI": 7,
+      "CHI": 6
      },
-     "hidden": 1
+     "hidden": 0
+    },
+    {
+     "name": "Dreadnauts",
+     "picks": {
+      "SF": 11,
+      "PHI": 6,
+      "CHI": 3
+     },
+     "hidden": 13
+    },
+    {
+     "name": "Rolbucs",
+     "picks": {
+      "SF": 2,
+      "PHI": 3,
+      "CHI": 5
+     },
+     "hidden": 13
     },
     {
      "name": "Mrs.MCOT",
      "picks": {
       "SF": 5,
-      "PHI": 3
+      "PHI": 3,
+      "BUF": 10
      },
-     "hidden": 14
+     "hidden": 13
+    },
+    {
+     "name": "KenMBoston",
+     "picks": {
+      "SF": 3,
+      "PHI": 2,
+      "BUF": 4
+     },
+     "hidden": 13
+    },
+    {
+     "name": "Spike 2026",
+     "picks": {
+      "SF": 7,
+      "SEA": 9,
+      "CHI": 3
+     },
+     "hidden": 9
+    },
+    {
+     "name": "Can’t say no Lezama",
+     "picks": {
+      "SF": 8,
+      "SEA": 10,
+      "CHI": 11
+     },
+     "hidden": 0
+    },
+    {
+     "name": "BCarr",
+     "picks": {
+      "SF": 8,
+      "SEA": 9,
+      "BUF": 4
+     },
+     "hidden": 13
+    },
+    {
+     "name": "Maye Day",
+     "picks": {
+      "SF": 4,
+      "SEA": 1,
+      "CHI": 10
+     },
+     "hidden": 13
+    },
+    {
+     "name": "Ricko",
+     "picks": {
+      "SF": 16,
+      "SEA": 8,
+      "BUF": 10
+     },
+     "hidden": 13
+    },
+    {
+     "name": "Raider Nation",
+     "picks": {
+      "SF": 8,
+      "SEA": 4,
+      "CHI": 5
+     },
+     "hidden": 13
+    },
+    {
+     "name": "MCOT",
+     "picks": {
+      "SF": 7,
+      "SEA": 8,
+      "CHI": 9
+     },
+     "hidden": 0
+    },
+    {
+     "name": "JoeBuckYourSelf",
+     "picks": {
+      "SF": 7,
+      "SEA": 10,
+      "CHI": 3
+     },
+     "hidden": 6
+    },
+    {
+     "name": "JMP",
+     "picks": {
+      "SF": 11,
+      "SEA": 15,
+      "BUF": 14
+     },
+     "hidden": 13
     },
     {
      "name": "THE GOLDEN BOY",
      "picks": {
       "SF": 10,
-      "SEA": 5
+      "SEA": 5,
+      "CHI": 16
      },
-     "hidden": 14
+     "hidden": 13
     },
     {
      "name": "Efton Chism MVP",
@@ -167,57 +203,46 @@
      "name": "Pats Rule",
      "picks": {
       "SF": 7,
-      "SEA": 6
+      "SEA": 6,
+      "CHI": 10
      },
-     "hidden": 1
+     "hidden": 0
     },
     {
      "name": "Finz",
      "picks": {
       "SF": 10,
-      "SEA": 13
+      "SEA": 13,
+      "BUF": 9
      },
-     "hidden": 14
-    },
-    {
-     "name": "Rolbucs",
-     "picks": {
-      "SF": 2,
-      "PHI": 3
-     },
-     "hidden": 14
-    },
-    {
-     "name": "KenMBoston",
-     "picks": {
-      "SF": 3,
-      "PHI": 2
-     },
-     "hidden": 14
+     "hidden": 13
     },
     {
      "name": "First or Last",
      "picks": {
       "SF": 13,
-      "SEA": 15
+      "SEA": 15,
+      "CHI": 8
      },
-     "hidden": 14
+     "hidden": 13
     },
     {
      "name": "Romostradamus",
      "picks": {
       "SF": 8,
-      "SEA": 11
+      "SEA": 11,
+      "CHI": 9
      },
-     "hidden": 1
+     "hidden": 0
     },
     {
      "name": "Mark McGillivray",
      "picks": {
       "SF": 7,
-      "SEA": 9
+      "SEA": 9,
+      "BUF": 8
      },
-     "hidden": 1
+     "hidden": 0
     }
    ],
    "spreads": {
@@ -331,8 +356,8 @@
     "Romostradamus": 780,
     "Mark McGillivray": 684
    },
-   "at": 1797718571545,
-   "published": "2026-12-20T00:49:02.531Z"
+   "at": 1797729772627,
+   "published": "2026-12-20T01:23:08.463Z"
   }
  }
 }
