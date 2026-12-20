@@ -6,27 +6,10 @@
   "conf": true,
   "push": 0
  },
- "published": "2026-12-20T18:17:08.412Z",
+ "published": "2026-12-20T21:26:46.085Z",
  "weeks": {
   "2026-2-15": {
    "members": [
-    {
-     "name": "KatGal",
-     "picks": {
-      "LAC": 10,
-      "PHI": 5,
-      "BUF": 11,
-      "GB": 2,
-      "TEN": 7,
-      "NYG": 3,
-      "BAL": 8,
-      "TB": 12,
-      "ATL": 6,
-      "CIN": 13,
-      "HOU": 15
-     },
-     "hidden": 5
-    },
     {
      "name": "The Master",
      "picks": {
@@ -39,315 +22,12 @@
       "NO": 14,
       "WSH": 7,
       "CAR": 3,
-      "JAX": 5
+      "JAX": 5,
+      "NYJ": 2,
+      "LV": 11,
+      "DAL": 15
      },
-     "hidden": 0
-    },
-    {
-     "name": "J.E.T.S. Just End The Season",
-     "picks": {
-      "LAC": 6,
-      "PHI": 5,
-      "BUF": 4,
-      "GB": 11,
-      "TEN": 14,
-      "CLE": 10,
-      "PIT": 12,
-      "NO": 3,
-      "WSH": 16,
-      "CIN": 2,
-      "HOU": 13
-     },
-     "hidden": 5
-    },
-    {
-     "name": "JMP",
-     "picks": {
-      "SF": 11,
-      "SEA": 15,
-      "BUF": 14,
-      "GB": 12,
-      "TEN": 2,
-      "NYG": 5,
-      "PIT": 16,
-      "TB": 8,
-      "ATL": 1,
-      "CAR": 7,
-      "JAX": 10
-     },
-     "hidden": 5
-    },
-    {
-     "name": "Mrs.MCOT",
-     "picks": {
-      "SF": 5,
-      "PHI": 3,
-      "BUF": 10,
-      "MIA": 2,
-      "TEN": 6,
-      "CLE": 7,
-      "PIT": 9,
-      "TB": 11,
-      "WSH": 15,
-      "CAR": 4,
-      "HOU": 14
-     },
-     "hidden": 5
-    },
-    {
-     "name": "Ed Hofer",
-     "picks": {
-      "LAC": 4,
-      "PHI": 5,
-      "BUF": 3,
-      "MIA": 6,
-      "IND": 16,
-      "NYG": 12,
-      "PIT": 7,
-      "TB": 8,
-      "WSH": 2,
-      "CIN": 11,
-      "JAX": 13
-     },
-     "hidden": 5
-    },
-    {
-     "name": "Ricko",
-     "picks": {
-      "SF": 16,
-      "SEA": 8,
-      "BUF": 10,
-      "MIA": 5,
-      "TEN": 6,
-      "CLE": 2,
-      "PIT": 13,
-      "NO": 4,
-      "WSH": 12,
-      "CIN": 14,
-      "JAX": 11
-     },
-     "hidden": 5
-    },
-    {
-     "name": "Go Birds",
-     "picks": {
-      "SF": 7,
-      "PHI": 10,
-      "CHI": 12,
-      "MIA": 2,
-      "TEN": 4,
-      "NYG": 9,
-      "PIT": 6,
-      "NO": 1,
-      "ATL": 11,
-      "CIN": 15,
-      "HOU": 13
-     },
-     "hidden": 5
-    },
-    {
-     "name": "Finz",
-     "picks": {
-      "SF": 10,
-      "SEA": 13,
-      "BUF": 9,
-      "MIA": 14,
-      "IND": 8,
-      "CLE": 7,
-      "PIT": 12,
-      "TB": 11,
-      "WSH": 16,
-      "CIN": 15,
-      "JAX": 6
-     },
-     "hidden": 5
-    },
-    {
-     "name": "Mark McGillivray",
-     "picks": {
-      "SF": 7,
-      "SEA": 9,
-      "BUF": 8,
-      "GB": 12,
-      "IND": 11,
-      "NYG": 13,
-      "PIT": 14,
-      "TB": 10,
-      "WSH": 1,
-      "CIN": 6,
-      "HOU": 5
-     },
-     "hidden": 5
-    },
-    {
-     "name": "Gelding",
-     "picks": {
-      "SF": 12,
-      "PHI": 7,
-      "CHI": 6,
-      "GB": 8,
-      "IND": 10,
-      "NYG": 4,
-      "PIT": 3,
-      "NO": 1,
-      "ATL": 2,
-      "CAR": 5,
-      "JAX": 13
-     },
-     "hidden": 5
-    },
-    {
-     "name": "Dreadnauts",
-     "picks": {
-      "SF": 11,
-      "PHI": 6,
-      "CHI": 3,
-      "GB": 1,
-      "TEN": 16,
-      "CLE": 10,
-      "BAL": 12,
-      "TB": 8,
-      "WSH": 13,
-      "CIN": 14,
-      "JAX": 9
-     },
-     "hidden": 5
-    },
-    {
-     "name": "KenMBoston",
-     "picks": {
-      "SF": 3,
-      "PHI": 2,
-      "BUF": 4,
-      "GB": 5,
-      "IND": 6,
-      "CLE": 1,
-      "PIT": 15,
-      "TB": 10,
-      "WSH": 14,
-      "CIN": 16,
-      "JAX": 8
-     },
-     "hidden": 5
-    },
-    {
-     "name": "BCarr",
-     "picks": {
-      "SF": 8,
-      "SEA": 9,
-      "BUF": 4,
-      "GB": 6,
-      "TEN": 1,
-      "CLE": 7,
-      "PIT": 13,
-      "TB": 16,
-      "WSH": 15,
-      "CIN": 12,
-      "HOU": 5
-     },
-     "hidden": 5
-    },
-    {
-     "name": "Rolbucs",
-     "picks": {
-      "SF": 2,
-      "PHI": 3,
-      "CHI": 5,
-      "MIA": 4,
-      "IND": 15,
-      "NYG": 12,
-      "PIT": 10,
-      "TB": 8,
-      "WSH": 9,
-      "CIN": 16,
-      "JAX": 6
-     },
-     "hidden": 5
-    },
-    {
-     "name": "Maye Day",
-     "picks": {
-      "SF": 4,
-      "SEA": 1,
-      "CHI": 10,
-      "GB": 9,
-      "IND": 8,
-      "CLE": 16,
-      "PIT": 2,
-      "TB": 7,
-      "ATL": 6,
-      "CAR": 11,
-      "HOU": 15
-     },
-     "hidden": 5
-    },
-    {
-     "name": "Can’t say no Lezama",
-     "picks": {
-      "SF": 8,
-      "SEA": 10,
-      "CHI": 11,
-      "MIA": 1,
-      "IND": 16,
-      "CLE": 3,
-      "PIT": 15,
-      "TB": 2,
-      "WSH": 14,
-      "CIN": 7,
-      "HOU": 4
-     },
-     "hidden": 5
-    },
-    {
-     "name": "Spike 2026",
-     "picks": {
-      "SF": 7,
-      "SEA": 9,
-      "CHI": 3,
-      "GB": 10,
-      "TEN": 1,
-      "CLE": 4,
-      "PIT": 16,
-      "TB": 8,
-      "WSH": 15,
-      "CIN": 14,
-      "HOU": 11
-     },
-     "hidden": 5
-    },
-    {
-     "name": "Raider Nation",
-     "picks": {
-      "SF": 8,
-      "SEA": 4,
-      "CHI": 5,
-      "GB": 14,
-      "IND": 10,
-      "CLE": 13,
-      "PIT": 16,
-      "TB": 15,
-      "WSH": 11,
-      "CAR": 7,
-      "HOU": 6
-     },
-     "hidden": 5
-    },
-    {
-     "name": "JoeBuckYourSelf",
-     "picks": {
-      "SF": 7,
-      "SEA": 10,
-      "CHI": 3,
-      "GB": 5,
-      "TEN": 12,
-      "CLE": 9,
-      "PIT": 16,
-      "TB": 13,
-      "WSH": 15,
-      "CIN": 11,
-      "HOU": 4
-     },
-     "hidden": 5
+     "hidden": 2
     },
     {
      "name": "THE GOLDEN BOY",
@@ -362,19 +42,112 @@
       "NO": 12,
       "WSH": 4,
       "CAR": 15,
-      "JAX": 13
+      "JAX": 13,
+      "NYJ": 1,
+      "LV": 8,
+      "DAL": 14
      },
-     "hidden": 5
+     "hidden": 2
     },
     {
-     "name": "Efton Chism MVP",
-     "picks": {},
-     "hidden": 0
+     "name": "JMP",
+     "picks": {
+      "SF": 11,
+      "SEA": 15,
+      "BUF": 14,
+      "GB": 12,
+      "TEN": 2,
+      "NYG": 5,
+      "PIT": 16,
+      "TB": 8,
+      "ATL": 1,
+      "CAR": 7,
+      "JAX": 10,
+      "ARI": 4,
+      "LV": 3,
+      "LAR": 9
+     },
+     "hidden": 2
     },
     {
-     "name": "Boutte Call",
-     "picks": {},
-     "hidden": 0
+     "name": "KatGal",
+     "picks": {
+      "LAC": 10,
+      "PHI": 5,
+      "BUF": 11,
+      "GB": 2,
+      "TEN": 7,
+      "NYG": 3,
+      "BAL": 8,
+      "TB": 12,
+      "ATL": 6,
+      "CIN": 13,
+      "HOU": 15,
+      "NYJ": 9,
+      "DEN": 1,
+      "LAR": 14
+     },
+     "hidden": 2
+    },
+    {
+     "name": "J.E.T.S. Just End The Season",
+     "picks": {
+      "LAC": 6,
+      "PHI": 5,
+      "BUF": 4,
+      "GB": 11,
+      "TEN": 14,
+      "CLE": 10,
+      "PIT": 12,
+      "NO": 3,
+      "WSH": 16,
+      "CIN": 2,
+      "HOU": 13,
+      "ARI": 1,
+      "DEN": 7,
+      "LAR": 15
+     },
+     "hidden": 2
+    },
+    {
+     "name": "Gelding",
+     "picks": {
+      "SF": 12,
+      "PHI": 7,
+      "CHI": 6,
+      "GB": 8,
+      "IND": 10,
+      "NYG": 4,
+      "PIT": 3,
+      "NO": 1,
+      "ATL": 2,
+      "CAR": 5,
+      "JAX": 13,
+      "NYJ": 9,
+      "LV": 14,
+      "LAR": 16
+     },
+     "hidden": 2
+    },
+    {
+     "name": "Ed Hofer",
+     "picks": {
+      "LAC": 4,
+      "PHI": 5,
+      "BUF": 3,
+      "MIA": 6,
+      "IND": 16,
+      "NYG": 12,
+      "PIT": 7,
+      "TB": 8,
+      "WSH": 2,
+      "CIN": 11,
+      "JAX": 13,
+      "ARI": 1,
+      "DEN": 14,
+      "LAR": 15
+     },
+     "hidden": 2
     },
     {
      "name": "Pats Rule",
@@ -389,9 +162,92 @@
       "NO": 4,
       "ATL": 15,
       "CAR": 9,
-      "JAX": 8
+      "JAX": 8,
+      "ARI": 3,
+      "LV": 13,
+      "DAL": 1
      },
-     "hidden": 5
+     "hidden": 2
+    },
+    {
+     "name": "Go Birds",
+     "picks": {
+      "SF": 7,
+      "PHI": 10,
+      "CHI": 12,
+      "MIA": 2,
+      "TEN": 4,
+      "NYG": 9,
+      "PIT": 6,
+      "NO": 1,
+      "ATL": 11,
+      "CIN": 15,
+      "HOU": 13,
+      "ARI": 8,
+      "DEN": 16,
+      "DAL": 3
+     },
+     "hidden": 2
+    },
+    {
+     "name": "Mark McGillivray",
+     "picks": {
+      "SF": 7,
+      "SEA": 9,
+      "BUF": 8,
+      "GB": 12,
+      "IND": 11,
+      "NYG": 13,
+      "PIT": 14,
+      "TB": 10,
+      "WSH": 1,
+      "CIN": 6,
+      "HOU": 5,
+      "ARI": 4,
+      "DEN": 15,
+      "LAR": 16
+     },
+     "hidden": 2
+    },
+    {
+     "name": "Dreadnauts",
+     "picks": {
+      "SF": 11,
+      "PHI": 6,
+      "CHI": 3,
+      "GB": 1,
+      "TEN": 16,
+      "CLE": 10,
+      "BAL": 12,
+      "TB": 8,
+      "WSH": 13,
+      "CIN": 14,
+      "JAX": 9,
+      "ARI": 4,
+      "DEN": 2,
+      "LAR": 15
+     },
+     "hidden": 2
+    },
+    {
+     "name": "Ricko",
+     "picks": {
+      "SF": 16,
+      "SEA": 8,
+      "BUF": 10,
+      "MIA": 5,
+      "TEN": 6,
+      "CLE": 2,
+      "PIT": 13,
+      "NO": 4,
+      "WSH": 12,
+      "CIN": 14,
+      "JAX": 11,
+      "NYJ": 1,
+      "DEN": 3,
+      "LAR": 7
+     },
+     "hidden": 2
     },
     {
      "name": "First or Last",
@@ -406,26 +262,112 @@
       "TB": 6,
       "WSH": 4,
       "CAR": 7,
-      "HOU": 5
+      "HOU": 5,
+      "ARI": 1,
+      "DEN": 11,
+      "DAL": 12
      },
-     "hidden": 5
+     "hidden": 2
     },
     {
-     "name": "Romostradamus",
+     "name": "Maye Day",
+     "picks": {
+      "SF": 4,
+      "SEA": 1,
+      "CHI": 10,
+      "GB": 9,
+      "IND": 8,
+      "CLE": 16,
+      "PIT": 2,
+      "TB": 7,
+      "ATL": 6,
+      "CAR": 11,
+      "HOU": 15,
+      "NYJ": 5,
+      "LV": 13,
+      "LAR": 14
+     },
+     "hidden": 2
+    },
+    {
+     "name": "Mrs.MCOT",
+     "picks": {
+      "SF": 5,
+      "PHI": 3,
+      "BUF": 10,
+      "MIA": 2,
+      "TEN": 6,
+      "CLE": 7,
+      "PIT": 9,
+      "TB": 11,
+      "WSH": 15,
+      "CAR": 4,
+      "HOU": 14,
+      "ARI": 13,
+      "DEN": 16,
+      "LAR": 12
+     },
+     "hidden": 2
+    },
+    {
+     "name": "Raider Nation",
      "picks": {
       "SF": 8,
-      "SEA": 11,
-      "CHI": 9,
-      "GB": 1,
-      "IND": 2,
-      "CLE": 3,
-      "BAL": 4,
-      "TB": 5,
-      "WSH": 6,
-      "CIN": 7,
-      "JAX": 10
+      "SEA": 4,
+      "CHI": 5,
+      "GB": 14,
+      "IND": 10,
+      "CLE": 13,
+      "PIT": 16,
+      "TB": 15,
+      "WSH": 11,
+      "CAR": 7,
+      "HOU": 6,
+      "ARI": 1,
+      "DEN": 9,
+      "LAR": 12
      },
-     "hidden": 5
+     "hidden": 2
+    },
+    {
+     "name": "Rolbucs",
+     "picks": {
+      "SF": 2,
+      "PHI": 3,
+      "CHI": 5,
+      "MIA": 4,
+      "IND": 15,
+      "NYG": 12,
+      "PIT": 10,
+      "TB": 8,
+      "WSH": 9,
+      "CIN": 16,
+      "JAX": 6,
+      "NYJ": 14,
+      "DEN": 13,
+      "LAR": 11
+     },
+     "hidden": 2
+    },
+    {
+     "name": "KenMBoston",
+     "picks": {
+      "SF": 3,
+      "PHI": 2,
+      "BUF": 4,
+      "GB": 5,
+      "IND": 6,
+      "CLE": 1,
+      "PIT": 15,
+      "TB": 10,
+      "WSH": 14,
+      "CIN": 16,
+      "JAX": 8,
+      "NYJ": 9,
+      "LV": 7,
+      "LAR": 11
+     },
+     "hidden": 2
     },
     {
      "name": "MCOT",
@@ -440,9 +382,142 @@
       "NO": 2,
       "WSH": 6,
       "CIN": 14,
-      "HOU": 15
+      "HOU": 15,
+      "NYJ": 1,
+      "DEN": 13,
+      "LAR": 12
      },
-     "hidden": 5
+     "hidden": 2
+    },
+    {
+     "name": "JoeBuckYourSelf",
+     "picks": {
+      "SF": 7,
+      "SEA": 10,
+      "CHI": 3,
+      "GB": 5,
+      "TEN": 12,
+      "CLE": 9,
+      "PIT": 16,
+      "TB": 13,
+      "WSH": 15,
+      "CIN": 11,
+      "HOU": 4,
+      "ARI": 1,
+      "DEN": 6,
+      "DAL": 2
+     },
+     "hidden": 2
+    },
+    {
+     "name": "Finz",
+     "picks": {
+      "SF": 10,
+      "SEA": 13,
+      "BUF": 9,
+      "MIA": 14,
+      "IND": 8,
+      "CLE": 7,
+      "PIT": 12,
+      "TB": 11,
+      "WSH": 16,
+      "CIN": 15,
+      "JAX": 6,
+      "NYJ": 1,
+      "DEN": 2,
+      "LAR": 3
+     },
+     "hidden": 2
+    },
+    {
+     "name": "BCarr",
+     "picks": {
+      "SF": 8,
+      "SEA": 9,
+      "BUF": 4,
+      "GB": 6,
+      "TEN": 1,
+      "CLE": 7,
+      "PIT": 13,
+      "TB": 16,
+      "WSH": 15,
+      "CIN": 12,
+      "HOU": 5,
+      "ARI": 3,
+      "DEN": 14,
+      "LAR": 10
+     },
+     "hidden": 2
+    },
+    {
+     "name": "Romostradamus",
+     "picks": {
+      "SF": 8,
+      "SEA": 11,
+      "CHI": 9,
+      "GB": 1,
+      "IND": 2,
+      "CLE": 3,
+      "BAL": 4,
+      "TB": 5,
+      "WSH": 6,
+      "CIN": 7,
+      "JAX": 10,
+      "NYJ": 12,
+      "DEN": 13,
+      "LAR": 14
+     },
+     "hidden": 2
+    },
+    {
+     "name": "Spike 2026",
+     "picks": {
+      "SF": 7,
+      "SEA": 9,
+      "CHI": 3,
+      "GB": 10,
+      "TEN": 1,
+      "CLE": 4,
+      "PIT": 16,
+      "TB": 8,
+      "WSH": 15,
+      "CIN": 14,
+      "HOU": 11,
+      "ARI": 2,
+      "DEN": 6,
+      "LAR": 12
+     },
+     "hidden": 2
+    },
+    {
+     "name": "Efton Chism MVP",
+     "picks": {},
+     "hidden": 0
+    },
+    {
+     "name": "Boutte Call",
+     "picks": {},
+     "hidden": 0
+    },
+    {
+     "name": "Can’t say no Lezama",
+     "picks": {
+      "SF": 8,
+      "SEA": 10,
+      "CHI": 11,
+      "MIA": 1,
+      "IND": 16,
+      "CLE": 3,
+      "PIT": 15,
+      "TB": 2,
+      "WSH": 14,
+      "CIN": 7,
+      "HOU": 4,
+      "NYJ": 13,
+      "LV": 5,
+      "LAR": 12
+     },
+     "hidden": 2
     }
    ],
    "spreads": {
@@ -556,8 +631,8 @@
     "Romostradamus": 780,
     "Mark McGillivray": 684
    },
-   "at": 1797789821500,
-   "published": "2026-12-20T18:17:08.412Z"
+   "at": 1797802000669,
+   "published": "2026-12-20T21:26:46.085Z"
   }
  }
 }
