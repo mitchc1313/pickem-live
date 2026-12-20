@@ -139,7 +139,9 @@ table.rt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .sort{display:inline-flex;align-items:center;gap:4px}
 .sort::before{content:'';border-style:solid;border-width:5px 4px 0;border-color:var(--ink) transparent transparent}
 .rk{font:600 18px/1 var(--hf);color:var(--ink)}
-.mvm{display:block;margin-top:5px}
+.rt td.rkc{width:1%;white-space:nowrap;padding-right:6px}
+.rt th.mvc,.rt td.mvc{width:1%;white-space:nowrap;padding-left:4px;padding-right:8px}
+.rt th.mvc{letter-spacing:.04em}
 .mv{display:inline-flex;align-items:center;gap:4px;font:700 13px/1 var(--bf);color:var(--ink)}
 .mv.dn{color:var(--t2)}
 .mv svg{width:10px;height:10px}
@@ -173,7 +175,7 @@ table.rt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .dtin{animation:drop .2s var(--ease)}
 .dtin .acts{margin-top:12px}
 .md,.lg{display:none}
-@media(min-width:768px){.md{display:table-cell}.legend{display:flex}.mvm{display:none}.tot small{display:none}}
+@media(min-width:768px){.md{display:table-cell}.legend{display:flex}.tot small{display:none}}
 @media(min-width:1024px){.lg{display:table-cell}}
 
 /* picks */
@@ -472,7 +474,7 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 let st=(()=>{try{const s=JSON.parse(localStorage.getItem(KEY));return s?{...clone(DEF),...s,set:{...DEF.set,...s.set}}:clone(DEF)}catch(e){return clone(DEF)}})();
 if(!['stand','games','grid','setup'].includes(st.tab))st.tab='stand';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
-const BUILD='2026-12-20.3';
+const BUILD='2026-12-20.4';
 let newer=null,checked=0;
 let G={games:[]},view=null,cur=null,timer=0,last=0,err='',req=0,shared=null,parsed=null,editing=null,setupKey='';
 const opened=new Set(),prevTot={};
@@ -732,14 +734,14 @@ function renderBoard(rows,w){
   const scale=Math.max(1,...rows.map(r=>r.max)),pct=v=>Math.max(0,v/scale*100).toFixed(2)+'%';
   const showMv=live&&rows.some(r=>r.mv);
   const th=(t,c,s)=>`<th scope="col"${c?` class="${c}"`:''}${s?' aria-sort="descending"':''}>${s?`<span class="sort">${t}</span>`:t}</th>`;
-  const head=`<thead><tr>${th('Rk')}${showMv?th('Move','md'):''}${th('Player')}${th('This week','md')}${th('Live','r'+(live?'':' md'),live)}${th('Official','r'+(live?' md':''),!live)}${th('Max','r lg')}${th('Back','r')}</tr></thead>`;
+  const head=`<thead><tr>${th('Rk')}${showMv?th('Move','mvc'):''}${th('Player')}${th('This week','md')}${th('Live','r'+(live?'':' md'),live)}${th('Official','r'+(live?' md':''),!live)}${th('Max','r lg')}${th('Back','r')}</tr></thead>`;
   const body=rows.map(r=>{
     const op=opened.has(r.name),you=r.name===st.me,hl=!you&&isHl(r.name),lv=r.now-r.bank;
     const k=(season?'s:':'w:')+r.name,bump=prevTot[k]!=null&&prevTot[k]!==r.now;prevTot[k]=r.now;
     const tot=(v,o,lab,sorted,b)=>sorted?`<td class="r"><span class="tot num${b?' bump':''}">${fmt(v)}<small>${fmt(o)} ${lab}</small></span></td>`:`<td class="r md"><span class="oth num">${fmt(v)}</span></td>`;
     return`<tr class="row${r.rk===1?' lead':''}${you?' me':''}${hl?' hl':''}${op?' open':''}" data-n="${esc(r.name)}">
-<td><span class="rk">${r.rk}</span>${showMv&&r.mv?`<span class="mvm">${move(r.mv)}</span>`:''}</td>
-${showMv?`<td class="md">${move(r.mv)}</td>`:''}
+<td class="rkc"><span class="rk">${r.rk}</span></td>
+${showMv?`<td class="mvc">${move(r.mv)}</td>`:''}
 <td style="width:100%;max-width:0"><div class="pl"><div class="pn">${hl?'<span class="star" title="Highlighted">★</span>':''}<button aria-expanded="${op}">${esc(r.name)}</button>${you?'<span class="bdg you">You</span>':''}${r.clinch?`<span class="bdg top">${r.won?'Winner':'Clinched'}</span>`:r.out?'<span class="bdg out">Out</span>':''}</div></div></td>
 <td class="md"><div class="wb"><div class="n"><span><b class="num">+${fmt(lv)}</b> live</span><span class="num">${fmt(r.max)} max</span></div><div class="bar"><i class="b1" style="width:${pct(r.bank)}"></i><i class="b2" style="width:${pct(lv)}"></i><i class="b3" style="width:${pct(r.max-r.now)}"></i></div></div></td>
 ${tot(r.now,r.bank,'official',live,bump)}${tot(r.bank,r.now,'live',!live,false)}
