@@ -6,7 +6,7 @@
   "conf": true,
   "push": 0
  },
- "published": "2026-12-25T18:45:53.224Z",
+ "published": "2026-12-25T21:35:21.687Z",
  "weeks": {
   "2026-2-15": {
    "members": [
@@ -687,10 +687,34 @@
   "2026-2-16": {
    "members": [
     {
+     "name": "Ricko",
+     "picks": {
+      "PHI": 6,
+      "GB": 11
+     },
+     "hidden": 4
+    },
+    {
      "name": "Boutte Call",
      "picks": {
       "PHI": 16,
       "CHI": 15
+     },
+     "hidden": 14
+    },
+    {
+     "name": "MCOT",
+     "picks": {
+      "PHI": 6,
+      "GB": 8
+     },
+     "hidden": 2
+    },
+    {
+     "name": "THE GOLDEN BOY",
+     "picks": {
+      "HOU": 2,
+      "GB": 11
      },
      "hidden": 14
     },
@@ -703,6 +727,22 @@
      "hidden": 14
     },
     {
+     "name": "KenMBoston",
+     "picks": {
+      "PHI": 5,
+      "GB": 4
+     },
+     "hidden": 2
+    },
+    {
+     "name": "Pats Rule",
+     "picks": {
+      "HOU": 6,
+      "GB": 8
+     },
+     "hidden": 7
+    },
+    {
      "name": "Can’t say no Lezama",
      "picks": {
       "PHI": 8,
@@ -711,28 +751,12 @@
      "hidden": 4
     },
     {
-     "name": "MCOT",
+     "name": "The Master",
      "picks": {
-      "PHI": 6,
-      "GB": 8
+      "HOU": 5,
+      "GB": 6
      },
-     "hidden": 2
-    },
-    {
-     "name": "Ricko",
-     "picks": {
-      "PHI": 6,
-      "GB": 11
-     },
-     "hidden": 4
-    },
-    {
-     "name": "KenMBoston",
-     "picks": {
-      "PHI": 5,
-      "GB": 4
-     },
-     "hidden": 2
+     "hidden": 14
     },
     {
      "name": "Gelding",
@@ -747,6 +771,14 @@
      "picks": {
       "PHI": 5,
       "CHI": 10
+     },
+     "hidden": 14
+    },
+    {
+     "name": "Go Birds",
+     "picks": {
+      "HOU": 8,
+      "GB": 3
      },
      "hidden": 14
     },
@@ -767,26 +799,18 @@
      "hidden": 13
     },
     {
-     "name": "Raider Nation",
+     "name": "Romostradamus",
      "picks": {
-      "HOU": 6,
-      "CHI": 14
+      "HOU": 2,
+      "GB": 1
      },
-     "hidden": 14
+     "hidden": 5
     },
     {
      "name": "KatGal",
      "picks": {
       "HOU": 6,
       "CHI": 10
-     },
-     "hidden": 14
-    },
-    {
-     "name": "Go Birds",
-     "picks": {
-      "HOU": 8,
-      "GB": 3
      },
      "hidden": 14
     },
@@ -807,6 +831,14 @@
      "hidden": 2
     },
     {
+     "name": "Spike 2026",
+     "picks": {
+      "HOU": 2,
+      "CHI": 11
+     },
+     "hidden": 2
+    },
+    {
      "name": "J.E.T.S. Just End The Season",
      "picks": {
       "HOU": 14,
@@ -815,18 +847,10 @@
      "hidden": 4
     },
     {
-     "name": "Spike 2026",
+     "name": "Raider Nation",
      "picks": {
-      "HOU": 2,
-      "CHI": 11
-     },
-     "hidden": 1
-    },
-    {
-     "name": "The Master",
-     "picks": {
-      "HOU": 5,
-      "GB": 6
+      "HOU": 6,
+      "CHI": 14
      },
      "hidden": 14
     },
@@ -850,23 +874,7 @@
      "picks": {
       "HOU": 5
      },
-     "hidden": 0
-    },
-    {
-     "name": "THE GOLDEN BOY",
-     "picks": {
-      "HOU": 2,
-      "GB": 11
-     },
-     "hidden": 14
-    },
-    {
-     "name": "Pats Rule",
-     "picks": {
-      "HOU": 6,
-      "GB": 8
-     },
-     "hidden": 7
+     "hidden": 9
     },
     {
      "name": "Finz",
@@ -880,14 +888,6 @@
      "name": "First or Last",
      "picks": {},
      "hidden": 0
-    },
-    {
-     "name": "Romostradamus",
-     "picks": {
-      "HOU": 2,
-      "GB": 1
-     },
-     "hidden": 5
     },
     {
      "name": "Mark McGillivray",
@@ -1009,8 +1009,8 @@
     "Efton Chism MVP": 756,
     "Boutte Call": 587
    },
-   "at": 1798224348697,
-   "published": "2026-12-25T18:45:53.224Z"
+   "at": 1798234519643,
+   "published": "2026-12-25T21:35:21.687Z"
   }
  }
 }
