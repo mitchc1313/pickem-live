@@ -6,7 +6,7 @@
   "conf": true,
   "push": 0
  },
- "published": "2026-12-25T21:35:21.687Z",
+ "published": "2026-12-25T23:22:33.197Z",
  "weeks": {
   "2026-2-15": {
    "members": [
@@ -690,105 +690,118 @@
      "name": "Ricko",
      "picks": {
       "PHI": 6,
-      "GB": 11
+      "GB": 11,
+      "BUF": 8
      },
-     "hidden": 4
+     "hidden": 3
     },
     {
      "name": "Boutte Call",
      "picks": {
       "PHI": 16,
-      "CHI": 15
+      "CHI": 15,
+      "BUF": 14
      },
-     "hidden": 14
+     "hidden": 13
     },
     {
      "name": "MCOT",
      "picks": {
       "PHI": 6,
-      "GB": 8
+      "GB": 8,
+      "BUF": 13
      },
-     "hidden": 2
+     "hidden": 1
     },
     {
      "name": "THE GOLDEN BOY",
      "picks": {
       "HOU": 2,
-      "GB": 11
+      "GB": 11,
+      "BUF": 12
      },
-     "hidden": 14
+     "hidden": 13
     },
     {
      "name": "Efton Chism MVP",
      "picks": {
       "PHI": 9,
-      "CHI": 7
+      "CHI": 7,
+      "DEN": 13
      },
-     "hidden": 14
+     "hidden": 13
     },
     {
      "name": "KenMBoston",
      "picks": {
       "PHI": 5,
-      "GB": 4
+      "GB": 4,
+      "BUF": 9
      },
-     "hidden": 2
+     "hidden": 1
     },
     {
      "name": "Pats Rule",
      "picks": {
       "HOU": 6,
-      "GB": 8
+      "GB": 8,
+      "BUF": 14
      },
-     "hidden": 7
+     "hidden": 6
     },
     {
      "name": "Can’t say no Lezama",
      "picks": {
       "PHI": 8,
-      "CHI": 9
+      "CHI": 9,
+      "BUF": 7
      },
-     "hidden": 4
+     "hidden": 3
     },
     {
      "name": "The Master",
      "picks": {
       "HOU": 5,
-      "GB": 6
+      "GB": 6,
+      "DEN": 4
      },
-     "hidden": 14
+     "hidden": 13
     },
     {
      "name": "Gelding",
      "picks": {
       "PHI": 5,
-      "CHI": 7
+      "CHI": 7,
+      "BUF": 6
      },
-     "hidden": 12
+     "hidden": 11
     },
     {
      "name": "JMP",
      "picks": {
       "PHI": 5,
-      "CHI": 10
+      "CHI": 10,
+      "BUF": 15
      },
-     "hidden": 14
+     "hidden": 13
     },
     {
      "name": "Go Birds",
      "picks": {
       "HOU": 8,
-      "GB": 3
+      "GB": 3,
+      "BUF": 2
      },
-     "hidden": 14
+     "hidden": 13
     },
     {
      "name": "Mrs.MCOT",
      "picks": {
       "PHI": 3,
-      "CHI": 4
+      "CHI": 4,
+      "BUF": 11
      },
-     "hidden": 2
+     "hidden": 1
     },
     {
      "name": "Rolbucs",
@@ -802,87 +815,98 @@
      "name": "Romostradamus",
      "picks": {
       "HOU": 2,
-      "GB": 1
+      "GB": 1,
+      "BUF": 15
      },
-     "hidden": 5
+     "hidden": 4
     },
     {
      "name": "KatGal",
      "picks": {
       "HOU": 6,
-      "CHI": 10
+      "CHI": 10,
+      "BUF": 4
      },
-     "hidden": 14
+     "hidden": 13
     },
     {
      "name": "BCarr",
      "picks": {
       "HOU": 5,
-      "CHI": 10
+      "CHI": 10,
+      "BUF": 6
      },
-     "hidden": 2
+     "hidden": 1
     },
     {
      "name": "Maye Day",
      "picks": {
       "HOU": 4,
-      "CHI": 8
+      "CHI": 8,
+      "DEN": 5
      },
-     "hidden": 2
+     "hidden": 1
     },
     {
      "name": "Spike 2026",
      "picks": {
       "HOU": 2,
-      "CHI": 11
+      "CHI": 11,
+      "DEN": 5
      },
-     "hidden": 2
+     "hidden": 1
     },
     {
      "name": "J.E.T.S. Just End The Season",
      "picks": {
       "HOU": 14,
-      "CHI": 9
+      "CHI": 9,
+      "DEN": 8
      },
-     "hidden": 4
+     "hidden": 3
     },
     {
      "name": "Raider Nation",
      "picks": {
       "HOU": 6,
-      "CHI": 14
+      "CHI": 14,
+      "BUF": 11
      },
-     "hidden": 14
+     "hidden": 13
     },
     {
      "name": "JoeBuckYourSelf",
      "picks": {
-      "CHI": 7
+      "CHI": 7,
+      "BUF": 13
      },
-     "hidden": 1
+     "hidden": 0
     },
     {
      "name": "Ed Hofer",
      "picks": {
       "HOU": 8,
-      "CHI": 9
+      "CHI": 9,
+      "BUF": 16
      },
-     "hidden": 14
+     "hidden": 13
     },
     {
      "name": "Dreadnauts",
      "picks": {
-      "HOU": 5
+      "HOU": 5,
+      "BUF": 15
      },
-     "hidden": 9
+     "hidden": 8
     },
     {
      "name": "Finz",
      "picks": {
       "HOU": 1,
-      "CHI": 2
+      "CHI": 2,
+      "BUF": 3
      },
-     "hidden": 14
+     "hidden": 13
     },
     {
      "name": "First or Last",
@@ -893,9 +917,10 @@
      "name": "Mark McGillivray",
      "picks": {
       "HOU": 6,
-      "CHI": 12
+      "CHI": 12,
+      "BUF": 8
      },
-     "hidden": 2
+     "hidden": 1
     }
    ],
    "spreads": {
@@ -1010,7 +1035,7 @@
     "Boutte Call": 587
    },
    "at": 1798234519643,
-   "published": "2026-12-25T21:35:21.687Z"
+   "published": "2026-12-25T23:22:33.197Z"
   }
  }
 }
