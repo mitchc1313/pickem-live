@@ -6,7 +6,7 @@
   "conf": true,
   "push": 0
  },
- "published": "2026-12-26T23:05:58.934Z",
+ "published": "2026-12-27T01:11:22.362Z",
  "weeks": {
   "2026-2-15": {
    "members": [
@@ -693,20 +693,10 @@
       "CHI": 15,
       "BUF": 14,
       "SEA": 13,
-      "CIN": 12
+      "CIN": 12,
+      "MIN": 11
      },
-     "hidden": 11
-    },
-    {
-     "name": "Pats Rule",
-     "picks": {
-      "HOU": 6,
-      "GB": 8,
-      "BUF": 14,
-      "SEA": 16,
-      "CIN": 7
-     },
-     "hidden": 7
+     "hidden": 10
     },
     {
      "name": "JMP",
@@ -715,9 +705,22 @@
       "CHI": 10,
       "BUF": 15,
       "SEA": 16,
-      "CIN": 13
+      "CIN": 13,
+      "WSH": 9
      },
-     "hidden": 11
+     "hidden": 10
+    },
+    {
+     "name": "Pats Rule",
+     "picks": {
+      "HOU": 6,
+      "GB": 8,
+      "BUF": 14,
+      "SEA": 16,
+      "CIN": 7,
+      "MIN": 5
+     },
+     "hidden": 6
     },
     {
      "name": "MCOT",
@@ -726,31 +729,10 @@
       "GB": 8,
       "BUF": 13,
       "SEA": 4,
-      "CIN": 12
+      "CIN": 12,
+      "MIN": 9
      },
-     "hidden": 1
-    },
-    {
-     "name": "THE GOLDEN BOY",
-     "picks": {
-      "HOU": 2,
-      "GB": 11,
-      "BUF": 12,
-      "SEA": 6,
-      "CIN": 9
-     },
-     "hidden": 11
-    },
-    {
-     "name": "Can’t say no Lezama",
-     "picks": {
-      "PHI": 8,
-      "CHI": 9,
-      "BUF": 7,
-      "SEA": 10,
-      "CIN": 6
-     },
-     "hidden": 1
+     "hidden": 0
     },
     {
      "name": "Ricko",
@@ -759,50 +741,32 @@
       "GB": 11,
       "BUF": 8,
       "LAR": 10,
-      "CIN": 14
+      "CIN": 14,
+      "MIN": 13
      },
-     "hidden": 11
+     "hidden": 10
     },
     {
-     "name": "Mrs.MCOT",
+     "name": "THE GOLDEN BOY",
      "picks": {
-      "PHI": 3,
-      "CHI": 4,
-      "BUF": 11,
-      "SEA": 10,
-      "IND": 2
+      "HOU": 2,
+      "GB": 11,
+      "BUF": 12,
+      "SEA": 6,
+      "CIN": 9,
+      "WSH": 15
      },
-     "hidden": 11
+     "hidden": 10
     },
     {
-     "name": "Ed Hofer",
+     "name": "Can’t say no Lezama",
      "picks": {
-      "HOU": 8,
+      "PHI": 8,
       "CHI": 9,
-      "BUF": 16,
-      "SEA": 7,
-      "IND": 6
-     },
-     "hidden": 11
-    },
-    {
-     "name": "KenMBoston",
-     "picks": {
-      "PHI": 5,
-      "GB": 4,
-      "BUF": 9,
-      "SEA": 3,
-      "CIN": 6
-     },
-     "hidden": 1
-    },
-    {
-     "name": "BCarr",
-     "picks": {
-      "HOU": 5,
-      "CHI": 10,
-      "BUF": 6,
-      "SEA": 14
+      "BUF": 7,
+      "SEA": 10,
+      "CIN": 6,
+      "MIN": 5
      },
      "hidden": 0
     },
@@ -818,15 +782,39 @@
      "hidden": 0
     },
     {
-     "name": "Romostradamus",
+     "name": "Spike 2026",
      "picks": {
       "HOU": 2,
-      "GB": 1,
-      "BUF": 15,
-      "SEA": 3,
-      "CIN": 4
+      "CHI": 11,
+      "DEN": 5,
+      "SEA": 12,
+      "CIN": 16,
+      "MIN": 15
      },
-     "hidden": 2
+     "hidden": 8
+    },
+    {
+     "name": "Rolbucs",
+     "picks": {
+      "PHI": 2,
+      "CHI": 9,
+      "SEA": 10,
+      "CIN": 16,
+      "MIN": 15
+     },
+     "hidden": 10
+    },
+    {
+     "name": "KenMBoston",
+     "picks": {
+      "PHI": 5,
+      "GB": 4,
+      "BUF": 9,
+      "SEA": 3,
+      "CIN": 6,
+      "MIN": 7
+     },
+     "hidden": 0
     },
     {
      "name": "Raider Nation",
@@ -835,20 +823,10 @@
       "CHI": 14,
       "BUF": 11,
       "SEA": 5,
-      "CIN": 10
+      "CIN": 10,
+      "MIN": 2
      },
-     "hidden": 11
-    },
-    {
-     "name": "J.E.T.S. Just End The Season",
-     "picks": {
-      "HOU": 14,
-      "CHI": 9,
-      "DEN": 8,
-      "SEA": 16,
-      "CIN": 6
-     },
-     "hidden": 11
+     "hidden": 10
     },
     {
      "name": "Maye Day",
@@ -857,9 +835,34 @@
       "CHI": 8,
       "DEN": 5,
       "SEA": 16,
-      "CIN": 10
+      "CIN": 10,
+      "MIN": 12
      },
-     "hidden": 11
+     "hidden": 10
+    },
+    {
+     "name": "Mrs.MCOT",
+     "picks": {
+      "PHI": 3,
+      "CHI": 4,
+      "BUF": 11,
+      "SEA": 10,
+      "IND": 2,
+      "MIN": 8
+     },
+     "hidden": 10
+    },
+    {
+     "name": "Ed Hofer",
+     "picks": {
+      "HOU": 8,
+      "CHI": 9,
+      "BUF": 16,
+      "SEA": 7,
+      "IND": 6,
+      "WSH": 10
+     },
+     "hidden": 10
     },
     {
      "name": "KatGal",
@@ -868,72 +871,22 @@
       "CHI": 10,
       "BUF": 4,
       "SEA": 12,
-      "CIN": 7
+      "CIN": 7,
+      "MIN": 14
      },
-     "hidden": 11
+     "hidden": 10
     },
     {
-     "name": "Efton Chism MVP",
-     "picks": {
-      "PHI": 9,
-      "CHI": 7,
-      "DEN": 13,
-      "SEA": 6,
-      "IND": 1
-     },
-     "hidden": 11
-    },
-    {
-     "name": "Dreadnauts",
-     "picks": {
-      "HOU": 5,
-      "BUF": 15,
-      "LAR": 13,
-      "IND": 6
-     },
-     "hidden": 11
-    },
-    {
-     "name": "JoeBuckYourSelf",
-     "picks": {
-      "CHI": 7,
-      "BUF": 13,
-      "LAR": 6,
-      "CIN": 9
-     },
-     "hidden": 1
-    },
-    {
-     "name": "The Master",
-     "picks": {
-      "HOU": 5,
-      "GB": 6,
-      "DEN": 4,
-      "SEA": 7,
-      "IND": 15
-     },
-     "hidden": 11
-    },
-    {
-     "name": "Rolbucs",
-     "picks": {
-      "PHI": 2,
-      "CHI": 9,
-      "SEA": 10,
-      "CIN": 16
-     },
-     "hidden": 11
-    },
-    {
-     "name": "Spike 2026",
+     "name": "Romostradamus",
      "picks": {
       "HOU": 2,
-      "CHI": 11,
-      "DEN": 5,
-      "SEA": 12,
-      "CIN": 16
+      "GB": 1,
+      "BUF": 15,
+      "SEA": 3,
+      "CIN": 4,
+      "MIN": 10
      },
-     "hidden": 7
+     "hidden": 1
     },
     {
      "name": "Gelding",
@@ -942,20 +895,44 @@
       "CHI": 7,
       "BUF": 6,
       "LAR": 0,
-      "CIN": 11
+      "CIN": 11,
+      "MIN": 8
      },
-     "hidden": 11
+     "hidden": 10
     },
     {
-     "name": "Finz",
+     "name": "JoeBuckYourSelf",
      "picks": {
-      "HOU": 1,
-      "CHI": 2,
-      "BUF": 3,
-      "SEA": 4,
-      "CIN": 6
+      "CHI": 7,
+      "BUF": 13,
+      "LAR": 6,
+      "CIN": 9,
+      "MIN": 5
      },
-     "hidden": 11
+     "hidden": 0
+    },
+    {
+     "name": "J.E.T.S. Just End The Season",
+     "picks": {
+      "HOU": 14,
+      "CHI": 9,
+      "DEN": 8,
+      "SEA": 16,
+      "CIN": 6,
+      "MIN": 11
+     },
+     "hidden": 10
+    },
+    {
+     "name": "BCarr",
+     "picks": {
+      "HOU": 5,
+      "CHI": 10,
+      "BUF": 6,
+      "SEA": 14,
+      "MIN": 13
+     },
+     "hidden": 10
     },
     {
      "name": "Go Birds",
@@ -964,9 +941,57 @@
       "GB": 3,
       "BUF": 2,
       "LAR": 13,
-      "CIN": 10
+      "CIN": 10,
+      "MIN": 15
      },
-     "hidden": 11
+     "hidden": 10
+    },
+    {
+     "name": "Dreadnauts",
+     "picks": {
+      "HOU": 5,
+      "BUF": 15,
+      "LAR": 13,
+      "IND": 6,
+      "MIN": 11
+     },
+     "hidden": 10
+    },
+    {
+     "name": "Efton Chism MVP",
+     "picks": {
+      "PHI": 9,
+      "CHI": 7,
+      "DEN": 13,
+      "SEA": 6,
+      "IND": 1,
+      "MIN": 15
+     },
+     "hidden": 10
+    },
+    {
+     "name": "Finz",
+     "picks": {
+      "HOU": 1,
+      "CHI": 2,
+      "BUF": 3,
+      "SEA": 4,
+      "CIN": 6,
+      "MIN": 14
+     },
+     "hidden": 10
+    },
+    {
+     "name": "The Master",
+     "picks": {
+      "HOU": 5,
+      "GB": 6,
+      "DEN": 4,
+      "SEA": 7,
+      "IND": 15,
+      "MIN": 13
+     },
+     "hidden": 10
     },
     {
      "name": "First or Last",
@@ -1085,8 +1110,8 @@
     "Efton Chism MVP": 756,
     "Boutte Call": 587
    },
-   "at": 1798326356414,
-   "published": "2026-12-26T23:05:58.934Z"
+   "at": 1798333880298,
+   "published": "2026-12-27T01:11:22.362Z"
   }
  }
 }
